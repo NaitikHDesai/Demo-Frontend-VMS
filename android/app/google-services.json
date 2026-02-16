@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "192617844770",
+    "project_id": "arcis-af24a",
+    "storage_bucket": "arcis-af24a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:192617844770:android:354a68d58bae0871ac3a7b",
+        "android_client_info": {
+          "package_name": "com.arcis.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "192617844770-qvu9ks72uhsemnibcdevo5faus2brdji.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACjRHcEDvSIY40Islvb8KefFlNGurQiHY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "192617844770-qvu9ks72uhsemnibcdevo5faus2brdji.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "192617844770-m5f17nk1a13k8lj6qj150cfll99nc4gi.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.arcisai.app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:192617844770:android:633702cf523c344dac3a7b",
+        "android_client_info": {
+          "package_name": "com.arcisadiance.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "192617844770-qvu9ks72uhsemnibcdevo5faus2brdji.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACjRHcEDvSIY40Islvb8KefFlNGurQiHY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "192617844770-qvu9ks72uhsemnibcdevo5faus2brdji.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "192617844770-m5f17nk1a13k8lj6qj150cfll99nc4gi.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.arcisai.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

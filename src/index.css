@@ -1,0 +1,71 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  /* height: 100vh; */
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+/* Pulling Indicator */
+.pull-icon {
+  font-size: 24px;
+  color: #0078d4;
+  transition: transform 0.3s ease;
+}
+
+.pulling {
+  transform: rotate(0deg);
+}
+
+.refreshing {
+  animation: spin 1s linear infinite;
+}
+
+/* Spinner Animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+.video-player::-webkit-media-controls {
+  display: none !important;
+}
+
+/* Styles for mobile screens (max-width: 768px is a common breakpoint) */
+@media (max-width: 768px) {
+  .select-container {
+    width: 100%; /* Make it take up the full width of its container */
+    /* Or you can set a specific smaller width, e.g., width: 150px; */
+  }
+}
+
+/* removes all focus rings (bad for accessibility unless you replace with something else) */
+/* removes focus styles for every element in the app */
+:root {
+  --focus-ring-color: transparent;
+}
+
+*:focus,
+*:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}

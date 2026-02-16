@@ -1,0 +1,25 @@
+{
+  "appId": "com.arcisadiance.app",
+  "appName": "ArcisAi",
+  "webDir": "build",
+  "android": {
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "plugins": {
+    "StoragePermission": {
+      "classPath": "com.arcisadiance.StoragePermissionPlugin"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 3500,
+      "launchAutoHide": true
+    },
+    "FirebaseMessaging": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    }
+  },
+  "server": {
+    "url":  "https://view.arcisai.io",
+    "cleartext": true
+  }
+}
