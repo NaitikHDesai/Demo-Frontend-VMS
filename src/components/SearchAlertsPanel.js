@@ -367,6 +367,7 @@ const SearchAlertsPanel = ({ device, deviceId, onAlertSelect }) => {
                                         borderRadius="md"
                                         fallbackSrc="./images/icon2.png"
                                         flexShrink={0}
+                                        loading="lazy"
                                     />
 
                                     {/* Alert Details */}

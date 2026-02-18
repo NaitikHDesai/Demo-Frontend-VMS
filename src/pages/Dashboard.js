@@ -50,9 +50,9 @@ const Dashboard = () => {
   } = useDisclosure();
 
   const bannerSrc = useBreakpointValue({
-    base: "./images/mobileBanners.png", // for mobile
-    md: "./images/DashboardBanner.png", // for medium
-    lg: "./images/DashboardBanner.png", // for large
+    base: "./images/mobileBanners.webp", // for mobile
+    md: "./images/DashboardBanner.webp", // for medium
+    lg: "./images/DashboardBanner.webp", // for large
   });
 
   const [totalCameras, setTotalCameras] = useState(0);
@@ -600,6 +600,7 @@ const Dashboard = () => {
               boxSize="35px"
               draggable="false"
               onContextMenu={(e) => e.preventDefault()}
+              loading="lazy"
             />
             &nbsp;
             <Text color={textColor} fontSize={"md"}>
@@ -747,6 +748,7 @@ const Dashboard = () => {
               boxSize="35px"
               draggable="false"
               onContextMenu={(e) => e.preventDefault()}
+              loading="lazy"
             />
             &nbsp;
             <Text color={textColor} fontSize={"md"}>
@@ -899,6 +901,7 @@ const Dashboard = () => {
           alt="Dashboard"
           draggable="false"
           onContextMenu={(e) => e.preventDefault()}
+          loading="lazy"
         />
         {/* <Button
           position="absolute"

@@ -665,6 +665,7 @@ function CloudEvents() {
                         draggable="false"
                         onContextMenu={(e) => e.preventDefault()}
                         cursor={"pointer"}
+                        loading="lazy"
                       />
                       {/* Event Type Marder */}
                       <Box
@@ -1523,6 +1524,7 @@ function CloudEvents() {
                   borderRadius={"8px"}
                   draggable="false"
                   onContextMenu={(e) => e.preventDefault()}
+                  loading="lazy"
                 />
               </TransformComponent>
             </TransformWrapper>

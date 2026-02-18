@@ -169,8 +169,8 @@ const Header = ({
   };
 
   const imageSrc = useColorModeValue(
-    "/images/ArcisAiLogo.png",
-    "/images/ArcisAiLogoDark.png"
+    "/images/ArcisAiLogo.webp",
+    "/images/ArcisAiLogoDark.webp"
   );
 
   const modalOverlayBg = useColorModeValue(
@@ -221,6 +221,7 @@ const Header = ({
             cursor={"pointer"}
             draggable="false"
             onContextMenu={(e) => e.preventDefault()}
+            loading="lazy"
           />
         </Flex>
 

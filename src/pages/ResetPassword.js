@@ -149,7 +149,7 @@ const ResetPassword = () => {
         h="100%"
       >
         <Image
-          src={"/images/sideImage2.png"}
+          src={"./images/sideImage2.webp"}
           alt="Login Image"
           objectFit="contain"
           display={"flex"}
@@ -158,6 +158,7 @@ const ResetPassword = () => {
           h="80vh"
           draggable="false"
           onContextMenu={(e) => e.preventDefault()}
+          loading="lazy"
           // w="100%"
         />
       </Box>

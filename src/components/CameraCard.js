@@ -172,6 +172,7 @@ function CameraCard({
                 objectFit="cover"
                 draggable="false"
                 onContextMenu={(e) => e.preventDefault()}
+                loading="lazy"
               />
 
               {/* Play button */}

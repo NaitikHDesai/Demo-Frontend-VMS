@@ -419,7 +419,7 @@ const Reports = () => {
     setIsDownloading(true); // ✅ start loading
     let reportData = [];
     let totalCount = 0;
-    const logoImage = "/images/ArcisAiLogo.png";
+    const logoImage = "./images/ArcisAiLogo.png";
     const rotatedWatermarkBase64 = await getRotatedImageBase64(logoImage, -45); // Replace with your logo path
     const now = new Date();
     const currentTime = `${now.getFullYear()}${String(

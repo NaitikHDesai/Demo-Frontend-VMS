@@ -97,6 +97,7 @@ const NotificationList = ({ notifications, onSelect }) => {
                 objectFit="contain"
                 draggable="false"
                 onContextMenu={(e) => e.preventDefault()}
+                loading="lazy"
               />
             </Flex>
 

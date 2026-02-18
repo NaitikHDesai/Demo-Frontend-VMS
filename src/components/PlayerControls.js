@@ -122,7 +122,7 @@ const PlayerControls = forwardRef(
       pageType,
       sdData,
     },
-    ref
+    ref,
   ) => {
     useImperativeHandle(ref, () => ({
       onVideoEnd: () => {
@@ -172,69 +172,69 @@ const PlayerControls = forwardRef(
     const toast = useToast();
     const spinnerColor = useColorModeValue(
       theme.colors.custom.darkModePrimary,
-      theme.colors.custom.primary
+      theme.colors.custom.primary,
     );
 
     const tabActiveColor = useColorModeValue(
       "custom.lightModeText",
-      "custom.darkModeText"
+      "custom.darkModeText",
     );
     const tabInactiveColor = useColorModeValue("#65758B", "#94A3B8");
     const bgColor = useColorModeValue(
       "custom.primary",
-      "custom.darkModePrimary"
+      "custom.darkModePrimary",
     );
     const textColor = useColorModeValue(
       "custom.lightModeText",
-      "custom.darkModeText"
+      "custom.darkModeText",
     );
     const selectedTab = useColorModeValue(
       "custom.primary",
-      "custom.darkModePrimary"
+      "custom.darkModePrimary",
     );
 
     const secondaryTextColor = useColorModeValue(
       theme.colors.custom.lightSecondaryText,
-      theme.colors.custom.darkSecondaryText
+      theme.colors.custom.darkSecondaryText,
     );
 
     const closeColor = useColorModeValue(
       "custom.lightModeRed",
-      "custom.darkModeRed"
+      "custom.darkModeRed",
     );
 
     const focusColor = useColorModeValue(
       "#4E5258", // light mode color (example)
-      "#A3AEBD" // dark mode color (example)
+      "#A3AEBD", // dark mode color (example)
     );
 
     const borderColor = useColorModeValue(
       "custom.lightModalBorder",
-      "custom.darkModalBorder"
+      "custom.darkModalBorder",
     );
 
     const modalOverlayBg = useColorModeValue(
       "rgba(255, 255, 255, 0.85)",
-      "rgba(0, 0, 0, 0.85)"
+      "rgba(0, 0, 0, 0.85)",
     );
     const modalBoxShadow = useColorModeValue(
       "0 8px 40px rgba(0, 0, 0, 0.3)",
-      "0 8px 40px rgba(0, 0, 0, 0.3)"
+      "0 8px 40px rgba(0, 0, 0, 0.3)",
     );
 
     const redColor = useColorModeValue(
       "custom.lightModeRed",
-      "custom.darkModeRed"
+      "custom.darkModeRed",
     );
 
     const greenColor = useColorModeValue(
       "custom.lightModeGreen",
-      "custom.darkModeGreen"
+      "custom.darkModeGreen",
     );
 
     const menuBg = useColorModeValue(
       theme.colors.custom.lightModeBg,
-      theme.colors.custom.darkModeBg
+      theme.colors.custom.darkModeBg,
     );
 
     const showToast = (() => {
@@ -500,7 +500,7 @@ const PlayerControls = forwardRef(
           device.mediaUrl,
           device.deviceId,
           epochTimeInSeconds,
-          epochTimeInEndSeconds
+          epochTimeInEndSeconds,
         );
         handleCloseModal();
       } catch (error) {
@@ -522,7 +522,7 @@ const PlayerControls = forwardRef(
           deviceId,
           date,
           startTime,
-          endTime
+          endTime,
         );
 
         if (result.success) {
@@ -711,7 +711,7 @@ const PlayerControls = forwardRef(
           pt={2}
           color={useColorModeValue(
             "theme.colors.custom.lightModeText",
-            "theme.colors.custom.darkModeText"
+            "theme.colors.custom.darkModeText",
           )}
         >
           <Flex
@@ -878,7 +878,7 @@ const PlayerControls = forwardRef(
                     borderRadius="50%"
                     bg={useColorModeValue(
                       "custom.primary",
-                      "custom.darkModePrimary"
+                      "custom.darkModePrimary",
                     )}
                     display={{ base: "flex", md: "flex" }}
                   />
@@ -967,13 +967,13 @@ const PlayerControls = forwardRef(
                     <SliderTrack
                       bg={useColorModeValue(
                         "custom.primary",
-                        "custom.darkModePrimary"
+                        "custom.darkModePrimary",
                       )}
                     >
                       <SliderFilledTrack
                         bg={useColorModeValue(
                           "custom.primary",
-                          "custom.darkModePrimary"
+                          "custom.darkModePrimary",
                         )}
                       />
                     </SliderTrack>
@@ -987,7 +987,7 @@ const PlayerControls = forwardRef(
                         boxSize={3}
                         bg={useColorModeValue(
                           "custom.primary",
-                          "custom.darkModePrimary"
+                          "custom.darkModePrimary",
                         )}
                       />
                     </Tooltip>
@@ -1055,7 +1055,7 @@ const PlayerControls = forwardRef(
                 </Tooltip> */}
                 {device.cameraType !== "A-Series" && (
                   <Image
-                    src="/images/customAi.png"  
+                    src="/images/customAi.png"
                     alt="Custom AI"
                     cursor={
                       cameraStatus === "offline" ? "not-allowed" : "pointer"
@@ -1064,7 +1064,8 @@ const PlayerControls = forwardRef(
                     draggable="false"
                     onContextMenu={(e) => e.preventDefault()}
                     onClick={() => setIsCustomAIEnabled(true)}
-                     display={{ base: "none", md: "none", lg: "block" }}
+                    display={{ base: "none", md: "none", lg: "block" }}
+                    loading="lazy"
                   />
                 )}
 
@@ -1237,7 +1238,7 @@ const PlayerControls = forwardRef(
                                 const consumedValue = Number(
                                   totalData
                                     ?.toString()
-                                    .match(/\d+(\.\d+)?/)?.[0]
+                                    .match(/\d+(\.\d+)?/)?.[0],
                                 );
 
                                 return consumedValue < 10000 // < 10GB → green
@@ -1269,11 +1270,11 @@ const PlayerControls = forwardRef(
                             >
                               {sdData?.LeaveSpacesize && sdData?.TotalSpacesize
                                 ? `${(sdData.LeaveSpacesize / 1024).toFixed(
-                                    2
+                                    2,
                                   )} ${
                                     sdData.LeaveSpacesize > 1024 ? "GB" : "MB" // add GB/MB suffix
                                   }/ ${(sdData.TotalSpacesize / 1024).toFixed(
-                                    2
+                                    2,
                                   )} ${
                                     sdData.TotalSpacesize > 1024 ? "GB" : "MB" // add GB/MB suffix
                                   }`
@@ -1388,7 +1389,7 @@ const PlayerControls = forwardRef(
                         <MenuItem
                           onClick={() => setIsCustomAIEnabled(true)}
                           isDisabled={cameraStatus === "offline"}
-                          display={{ base:"flex", md:"flex", lg: "none" }}
+                          display={{ base: "flex", md: "flex", lg: "none" }}
                         >
                           <Flex align="center" gap={2}>
                             <LuBrainCog size="20px" />
@@ -1471,7 +1472,7 @@ const PlayerControls = forwardRef(
           <ModalContent
             bg={useColorModeValue(
               theme.colors.custom.lightModeBg,
-              theme.colors.custom.darkModeBg
+              theme.colors.custom.darkModeBg,
             )}
             color={textColor}
             width={{ base: "90%", md: "100%" }}
@@ -1671,21 +1672,21 @@ const PlayerControls = forwardRef(
                   h={"34px"}
                   background={useColorModeValue(
                     theme.colors.custom.primary,
-                    theme.colors.custom.darkModePrimary
+                    theme.colors.custom.darkModePrimary,
                   )}
                   color={useColorModeValue(
                     theme.colors.custom.lightModeText,
-                    theme.colors.custom.darkModeText
+                    theme.colors.custom.darkModeText,
                   )}
                   fontWeight={"normal"}
                   _hover={{
                     backgroundColor: useColorModeValue(
                       theme.colors.custom.darkModePrimary,
-                      theme.colors.custom.primary
+                      theme.colors.custom.primary,
                     ),
                     color: useColorModeValue(
                       theme.colors.custom.darkModeText,
-                      theme.colors.custom.lightModeText
+                      theme.colors.custom.lightModeText,
                     ),
                   }}
                   borderRadius={"8px"}
@@ -1715,7 +1716,7 @@ const PlayerControls = forwardRef(
           <ModalContent
             bg={useColorModeValue(
               theme.colors.custom.lightModeBg,
-              theme.colors.custom.darkModeBg
+              theme.colors.custom.darkModeBg,
             )}
             color={textColor}
             width={{ base: "90%", md: "100%" }}
@@ -1734,7 +1735,7 @@ const PlayerControls = forwardRef(
             <ModalBody
               color={useColorModeValue(
                 theme.colors.custom.lightModeText,
-                theme.colors.custom.darkModeText
+                theme.colors.custom.darkModeText,
               )}
             >
               {isDownloading && (
@@ -1923,28 +1924,28 @@ const PlayerControls = forwardRef(
                       device.deviceId,
                       sdDate,
                       sdStartTime,
-                      sdEndTime
+                      sdEndTime,
                     )
                   }
                   w="144px"
                   h={"34px"}
                   background={useColorModeValue(
                     theme.colors.custom.primary,
-                    theme.colors.custom.darkModePrimary
+                    theme.colors.custom.darkModePrimary,
                   )}
                   color={useColorModeValue(
                     theme.colors.custom.lightModeText,
-                    theme.colors.custom.darkModeText
+                    theme.colors.custom.darkModeText,
                   )}
                   fontWeight={"normal"}
                   _hover={{
                     backgroundColor: useColorModeValue(
                       theme.colors.custom.darkModePrimary,
-                      theme.colors.custom.primary
+                      theme.colors.custom.primary,
                     ),
                     color: useColorModeValue(
                       theme.colors.custom.darkModeText,
-                      theme.colors.custom.lightModeText
+                      theme.colors.custom.lightModeText,
                     ),
                   }}
                   isDisabled={
@@ -1997,7 +1998,7 @@ const PlayerControls = forwardRef(
           <ModalContent
             bg={useColorModeValue(
               theme.colors.custom.lightModeBg,
-              theme.colors.custom.darkModeBg
+              theme.colors.custom.darkModeBg,
             )}
             color={textColor}
             width={{ base: "90%", md: "100%" }}
@@ -2017,7 +2018,7 @@ const PlayerControls = forwardRef(
             <ModalBody
               color={useColorModeValue(
                 theme.colors.custom.lightModeText,
-                theme.colors.custom.darkModeText
+                theme.colors.custom.darkModeText,
               )}
             >
               {/* Input Field */}
@@ -2089,21 +2090,21 @@ const PlayerControls = forwardRef(
                     h={"34px"}
                     background={useColorModeValue(
                       theme.colors.custom.primary,
-                      theme.colors.custom.darkModePrimary
+                      theme.colors.custom.darkModePrimary,
                     )}
                     color={useColorModeValue(
                       theme.colors.custom.lightModeText,
-                      theme.colors.custom.darkModeText
+                      theme.colors.custom.darkModeText,
                     )}
                     fontWeight={"normal"}
                     _hover={{
                       backgroundColor: useColorModeValue(
                         theme.colors.custom.darkModePrimary,
-                        theme.colors.custom.primary
+                        theme.colors.custom.primary,
                       ),
                       color: useColorModeValue(
                         theme.colors.custom.darkModeText,
-                        theme.colors.custom.lightModeText
+                        theme.colors.custom.lightModeText,
                       ),
                     }}
                     borderRadius={"8px"}
@@ -2118,7 +2119,7 @@ const PlayerControls = forwardRef(
         </Modal>
       </>
     );
-  }
+  },
 );
 
 export default PlayerControls;

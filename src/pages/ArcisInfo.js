@@ -70,9 +70,9 @@ const ArcisInfo = () => {
   };
 
   const bannerSrc = useBreakpointValue({
-    base: "./images/mobileBanners.png", // for mobile devices
-    md: "./images/DashboardBanner.png", // for medium and larger screens
-    lg: "./images/DashboardBanner.png", // for large screens
+    base: "./images/mobileBanners.webp", // for mobile devices
+    md: "./images/DashboardBanner.webp", // for medium and larger screens
+    lg: "./images/DashboardBanner.webp", // for large screens
   });
 
   return (
@@ -121,6 +121,7 @@ const ArcisInfo = () => {
                       width={"100%"}
                       draggable="false"
                       onContextMenu={(e) => e.preventDefault()}
+                      loading="lazy"
                     />
                   )}
                   {tab.component}
@@ -180,6 +181,7 @@ const ArcisInfo = () => {
                     width={"100%"}
                     draggable="false"
                     onContextMenu={(e) => e.preventDefault()}
+                    loading="lazy"
                   />
                 )}
                 {tab.component}

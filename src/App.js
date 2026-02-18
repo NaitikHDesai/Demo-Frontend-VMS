@@ -1,6 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
-import { App as CapacitorApp } from "@capacitor/app";
-import { Capacitor } from "@capacitor/core";
+import React, { useEffect, useState, useRef, lazy, Suspense } from "react";
 import {
   BrowserRouter as Router,
   Route,
@@ -12,13 +10,13 @@ import {
 } from "react-router-dom";
 import {
   Box,
+  Center,
   Container,
   Flex,
+  Spinner,
   useBreakpointValue,
   useColorModeValue,
 } from "@chakra-ui/react";
-import Dashboard from "./pages/Dashboard";
-// import ChatBox from "./components/ChatBox"; // adjust path if needed
 
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
@@ -28,40 +26,47 @@ import Signup from "./pages/Signup";
 import Otp from "./pages/otp";
 import Verify from "./pages/Verify";
 import MobileBottomNav from "./components/MobileBottomNav"; // Import your mobile bottom navigation component
-import Cameras from "./pages/Cameras";
 import { Scrollbars } from "react-custom-scrollbars-2";
-import CameraView from "./pages/CameraView";
-import MultipleView from "./pages/MultipleView";
 import theme from "./theme";
-import ArcisGpt from "./pages/ArcisGpt";
-import Subscription from "./pages/Subscription";
-import Events from "./pages/Events";
-import Others from "./pages/Others";
-import WebSocketComponent from "./components/WebSocketComponent";
 import { registerPushNotifications } from "./actions/notification";
-import io from "socket.io-client";
-import ArcisInfo from "./pages/ArcisInfo";
 import { logout } from "./actions/userActions";
-import Reports from "./pages/Reports";
+
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
-import { UAParser } from "ua-parser-js";
-import ArcisGptLanding from "./pages/ArcisGptLanding";
+
 import PrivacyPolicy from "./components/PrivacyPolicy";
-import ServerStatus from "./pages/ServerStatus";
-import Grouping from "./pages/Grouping";
-import GroupingView from "./pages/GroupingView";
-import MobileGridView from "./pages/MobileGridView";
+
 import { Network } from "@capacitor/network";
 import NoInternetPage from "./pages/NoInternetPage";
 import ProtectedRoute from "./components/ProtectedRoute";
-import HelpAndSupport from "./pages/HelpAndSupport";
-import { AlertProvider } from "./context/AlertContext";
-import AlertNotificationMobile from "./pages/AlertNotificationMobile";
-import NotFound from "./pages/NotFound";
-import Abd from "./pages/Abd";
 
-const socket = io("https://alert.arcisai.io:5082");
+import { AlertProvider } from "./context/AlertContext";
+
+import NotFound from "./pages/NotFound";
+
+const WebSocketComponent = lazy(() =>
+  import("./components/WebSocketComponent"),
+);
+
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Cameras = lazy(() => import("./pages/Cameras"));
+const CameraView = lazy(() => import("./pages/CameraView"));
+const MultipleView = lazy(() => import("./pages/MultipleView"));
+const ArcisGpt = lazy(() => import("./pages/ArcisGpt"));
+const Subscription = lazy(() => import("./pages/Subscription"));
+const Events = lazy(() => import("./pages/Events"));
+const Others = lazy(() => import("./pages/Others"));
+const ArcisInfo = lazy(() => import("./pages/ArcisInfo"));
+const Reports = lazy(() => import("./pages/Reports"));
+const Grouping = lazy(() => import("./pages/Grouping"));
+const GroupingView = lazy(() => import("./pages/GroupingView"));
+const HelpAndSupport = lazy(() => import("./pages/HelpAndSupport"));
+const AlertNotificationMobile = lazy(() =>
+  import("./pages/AlertNotificationMobile"),
+);
+const Abd = lazy(() => import("./pages/Abd"));
+const ArcisGptLanding = lazy(() => import("./pages/ArcisGptLanding"));
+const ServerStatus = lazy(() => import("./pages/ServerStatus"));
 
 // Add at the top of App.js (before MainApp etc.)
 (function () {
@@ -98,7 +103,7 @@ const socket = io("https://alert.arcisai.io:5082");
       (window.matchMedia && window.matchMedia("(pointer:coarse)").matches);
     const minScreenDimension = Math.min(
       window.screen.width,
-      window.screen.height
+      window.screen.height,
     );
     const isSmallPhysicalScreen = minScreenDimension < 768;
 
@@ -192,39 +197,54 @@ const socket = io("https://alert.arcisai.io:5082");
 function MainApp() {
   const navigate = useNavigate();
   const backPressCount = useRef(0);
+
   useEffect(() => {
-    if (Capacitor.getPlatform() === "android") {
-      CapacitorApp.addListener("backButton", ({ canGoBack }) => {
-        // Logic: If you are on the main/home page, confirm exit
-        if (
-          window.location.pathname === "/dashboard" ||
-          window.location.pathname === "/login" ||
-          window.location.pathname === "/"
-        ) {
-          CapacitorApp.exitApp();
-          return; // exits app if on home page
-        }
-        backPressCount.current += 1;
-        if (backPressCount.current === 1) {
-          // console.log("Back 1: Going back one page");
-          navigate(-1);
-        } else if (backPressCount.current === 2) {
-          // console.log("Back 2: Navigating to dashboard");
-          navigate("/dashboard");
-        } else if (backPressCount.current >= 3) {
-          // console.log("Back 3+: Exiting app");
-          CapacitorApp.exitApp();
-        }
-      });
-    }
+    let CapacitorApp;
+    let Capacitor;
+
+    const setupBackHandler = async () => {
+      const core = await import("@capacitor/core");
+      const app = await import("@capacitor/app");
+
+      Capacitor = core.Capacitor;
+      CapacitorApp = app.App;
+
+      if (Capacitor.getPlatform() === "android") {
+        CapacitorApp.addListener("backButton", () => {
+          if (
+            window.location.pathname === "/dashboard" ||
+            window.location.pathname === "/login" ||
+            window.location.pathname === "/"
+          ) {
+            CapacitorApp.exitApp();
+            return;
+          }
+
+          backPressCount.current += 1;
+
+          if (backPressCount.current === 1) {
+            navigate(-1);
+          } else if (backPressCount.current === 2) {
+            navigate("/dashboard");
+          } else if (backPressCount.current >= 3) {
+            CapacitorApp.exitApp();
+          }
+        });
+      }
+    };
+
+    setupBackHandler();
 
     return () => {
-      CapacitorApp.removeAllListeners();
+      if (CapacitorApp) {
+        CapacitorApp.removeAllListeners();
+      }
     };
   }, [navigate]);
+
   const [isSidebarExpanded, setSidebarExpanded] = useState(true);
   const [isLandscape, setIsLandscape] = useState(
-    window.matchMedia("(orientation: landscape)").matches
+    window.matchMedia("(orientation: landscape)").matches,
   );
   const [notifications, setNotifications] = useState([]);
   const location = useLocation();
@@ -252,102 +272,104 @@ function MainApp() {
   }, [isTablet]);
 
   // Access Allow and Deny based on role of user
-  const getDeviceType = () => {
+  const getDeviceType = async () => {
+    const { UAParser } = await import("ua-parser-js");
     const parser = new UAParser();
     const deviceType = parser.getDevice().type; // 'mobile', 'tablet', or undefined for desktop
     return deviceType || "desktop";
   };
 
   useEffect(() => {
-    const role = localStorage.getItem("role");
-    if (!isLoginPage) {
-      if (!isMobile) {
-        const deviceType = getDeviceType();
-        // if deviceType is 'mobile' or 'tablet', redirect to login page
-        if (role === "app") {
-          // console.log("hello", deviceType);
-          if (deviceType === "desktop") {
-            window.location.href = "/login";
-            logout();
-          }
+    const checkDevice = async () => {
+      const role = localStorage.getItem("role");
+      if (!isLoginPage && !isMobile) {
+        const deviceType = await getDeviceType();
+
+        if (role === "app" && deviceType === "desktop") {
+          window.location.href = "/login";
+          logout();
         }
       }
-    }
+    };
+
+    checkDevice();
   }, [isMobile, isTablet, isLoginPage]);
 
   const email = localStorage.getItem("email");
-  useEffect(() => {
-    if (email) {
-      // Register push notifications if email exists in localStorage
-      registerPushNotifications();
 
-      // Listen for socket notifications
+  useEffect(() => {
+    let socket;
+
+    const loadSocket = async () => {
+      const { default: io } = await import("socket.io-client");
+      socket = io(process.env.ALERT_URL);
+
       socket.on("notification", (data) => {
         setNotifications((prev) => [...prev, data]);
       });
-    } else {
-      console.warn(
-        "Email not found in localStorage. Notifications not initialized."
-      );
+    };
+
+    if (email) {
+      registerPushNotifications();
+      loadSocket();
     }
 
-    // Cleanup to remove socket listener when the component unmounts
     return () => {
-      socket.off("notification");
+      if (socket) socket.off("notification");
     };
   }, []);
 
-  useEffect(() => {
-    const changeHoverText = () => {
-      const elements = document.querySelectorAll(
-        ".icon-title-tips .icon-title"
-      );
-      elements.forEach((element) => {
-        if (element.textContent === "暂停") {
-          element.textContent = "Pause";
-        }
-        if (element.textContent === "截图") {
-          element.textContent = "ScreenSort";
-        }
-        if (element.textContent === "录制") {
-          element.textContent = "Video";
-        }
-        if (element.textContent === "全屏") {
-          element.textContent = "FullScreen";
-        }
-        if (element.textContent === "退出全屏") {
-          element.textContent = "Exit";
-        }
-        if (element.textContent === "播放") {
-          element.textContent = "Play";
-        }
-        if (element.textContent === "停止录制") {
-          element.textContent = "Stop Recording";
-        }
-        if (element.textContent === "操作盘激活") {
-          element.textContent = "PTZ";
-        }
-        if (element.textContent === "操作盘") {
-          element.textContent = "PTZ";
-        }
-        // 退出全屏
-      });
-    };
+  // useEffect(() => {
+  //   const changeHoverText = () => {
+  //     const elements = document.querySelectorAll(
+  //       ".icon-title-tips .icon-title"
+  //     );
+  //     elements.forEach((element) => {
+  //       if (element.textContent === "暂停") {
+  //         element.textContent = "Pause";
+  //       }
+  //       if (element.textContent === "截图") {
+  //         element.textContent = "ScreenSort";
+  //       }
+  //       if (element.textContent === "录制") {
+  //         element.textContent = "Video";
+  //       }
+  //       if (element.textContent === "全屏") {
+  //         element.textContent = "FullScreen";
+  //       }
+  //       if (element.textContent === "退出全屏") {
+  //         element.textContent = "Exit";
+  //       }
+  //       if (element.textContent === "播放") {
+  //         element.textContent = "Play";
+  //       }
+  //       if (element.textContent === "停止录制") {
+  //         element.textContent = "Stop Recording";
+  //       }
+  //       if (element.textContent === "操作盘激活") {
+  //         element.textContent = "PTZ";
+  //       }
+  //       if (element.textContent === "操作盘") {
+  //         element.textContent = "PTZ";
+  //       }
+  //       // 退出全屏
+  //     });
+  //   };
 
-    // Create a MutationObserver to monitor changes in the DOM
-    const observer = new MutationObserver(() => {
-      changeHoverText();
-    });
+  //   // Create a MutationObserver to monitor changes in the DOM
+  //   const observer = new MutationObserver(() => {
+  //     changeHoverText();
+  //   });
 
-    // Observe the body for changes in its child elements
-    observer.observe(document.body, { childList: true, subtree: true });
+  //   // Observe the body for changes in its child elements
+  //   observer.observe(document.body, { childList: true, subtree: true });
 
-    // Initial run to catch elements already in the DOM
-    changeHoverText();
+  //   // Initial run to catch elements already in the DOM
+  //   changeHoverText();
 
-    // Cleanup the observer when the component is unmounted
-    return () => observer.disconnect();
-  }, []);
+  //   // Cleanup the observer when the component is unmounted
+  //   return () => observer.disconnect();
+  // }, []);
 
   useEffect(() => {
     // collapse sidebar when visiting the camera page
@@ -375,7 +397,11 @@ function MainApp() {
 
   return (
     <Container maxW="100vw" p="0" bg={useColorModeValue("white", "#231F1F")}>
-      {!isLoginPage && <WebSocketComponent />}
+      {!isLoginPage && (
+        <Suspense fallback={null}>
+          <WebSocketComponent />
+        </Suspense>
+      )}
 
       <Scrollbars
         autoHide
@@ -430,7 +456,7 @@ function MainApp() {
               as="main"
               flex="1"
               pt={{ base: 8, md: 0 }}
-               pb={isMobile ? "calc(60px + env(safe-area-inset-bottom))" : "0"} // ✅ FIX
+              pb={isMobile ? "calc(60px + env(safe-area-inset-bottom))" : "0"} // ✅ FIX
               ml={
                 isLoginPage || isMobile
                   ? 0
@@ -458,150 +484,158 @@ function MainApp() {
               overflowY="auto"
               // flexWrap="wrap"
             >
-              <Routes>
-                <Route path="/" element={<Login />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/forgotPassword" element={<ForgotPassword />} />
-                <Route
-                  path="/resetPassword/:token"
-                  element={<ResetPassword />}
-                />
-                <Route path="/signup" element={<Signup />} />
-                <Route path="/events" element={<Events />} />
-                <Route path="/verify/:id" element={<Verify />} />
-                <Route path="/otp" element={<Otp />} />
-                <Route
-                  path="/dashboard"
-                  element={
-                    <ProtectedRoute>
-                      <Dashboard />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/cameras"
-                  element={
-                    <ProtectedRoute>
-                      <Cameras />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/camera/:deviceId"
-                  element={
-                    <ProtectedRoute>
-                      <CameraView />
-                    </ProtectedRoute>
-                  }
-                />
-
-                <Route
-                  path="/multiscreen"
-                  element={
-                    <ProtectedRoute>
-                      <MultipleView />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/arcisGPT"
-                  element={
-                    <ProtectedRoute>
-                      <ArcisGpt />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/subscription"
-                  element={
-                    <ProtectedRoute>
-                      <Subscription />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/grouping"
-                  element={
-                    <ProtectedRoute>
-                      <Grouping />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/groupingView"
-                  element={
-                    <ProtectedRoute>
-                      <GroupingView />
-                    </ProtectedRoute>
-                  }
-                />
-                {isMobile && (
+              <Suspense fallback={<div>Loading...</div>}>
+                <Routes>
+                  <Route path="/" element={<Login />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/forgotPassword" element={<ForgotPassword />} />
                   <Route
-                    path="/others"
+                    path="/resetPassword/:token"
+                    element={<ResetPassword />}
+                  />
+                  <Route path="/signup" element={<Signup />} />
+                  <Route path="/events" element={<Events />} />
+                  <Route path="/verify/:id" element={<Verify />} />
+                  <Route path="/otp" element={<Otp />} />
+                  <Route
+                    path="/dashboard"
                     element={
                       <ProtectedRoute>
-                        <Others />
+                        <Dashboard />
                       </ProtectedRoute>
                     }
                   />
-                )}
-                <Route
-                  path="/about"
-                  element={
-                    <ProtectedRoute>
-                      <ArcisInfo />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/privacy"
-                  element={
-                    <ProtectedRoute>
-                      <PrivacyPolicy />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/reports"
-                  element={
-                    <ProtectedRoute>
-                      <Reports />
-                    </ProtectedRoute>
-                  }
-                />
+                  <Route
+                    path="/cameras"
+                    element={
+                      <ProtectedRoute>
+                        <Cameras />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/camera/:deviceId"
+                    element={
+                      <ProtectedRoute>
+                        <CameraView />
+                      </ProtectedRoute>
+                    }
+                  />
 
-                <Route
-                  path="/support"
-                  element={
-                    <ProtectedRoute>
-                      <HelpAndSupport />
-                    </ProtectedRoute>
-                  }
-                />
+                  <Route
+                    path="/multiscreen"
+                    element={
+                      <ProtectedRoute>
+                        <MultipleView />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/arcisGPT"
+                    element={
+                      <ProtectedRoute>
+                        <ArcisGpt />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/subscription"
+                    element={
+                      <ProtectedRoute>
+                        <Subscription />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/grouping"
+                    element={
+                      <ProtectedRoute>
+                        <Grouping />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/groupingView"
+                    element={
+                      <ProtectedRoute>
+                        <GroupingView />
+                      </ProtectedRoute>
+                    }
+                  />
+                  {isMobile && (
+                    <Route
+                      path="/others"
+                      element={
+                        <ProtectedRoute>
+                          <Others />
+                        </ProtectedRoute>
+                      }
+                    />
+                  )}
+                  <Route
+                    path="/about"
+                    element={
+                      <ProtectedRoute>
+                        <ArcisInfo />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/privacy"
+                    element={
+                      <ProtectedRoute>
+                        <PrivacyPolicy />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/reports"
+                    element={
+                      <ProtectedRoute>
+                        <Reports />
+                      </ProtectedRoute>
+                    }
+                  />
 
-                <Route
-                  path="/notification"
-                  element={
-                    <ProtectedRoute>
-                      <AlertNotificationMobile />
-                    </ProtectedRoute>
-                  }
-                />
+                  <Route
+                    path="/support"
+                    element={
+                      <ProtectedRoute>
+                        <HelpAndSupport />
+                      </ProtectedRoute>
+                    }
+                  />
 
-                <Route
-                  path="/abd"
-                  element={
-                    <ProtectedRoute>
-                      <Abd />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route path="/arcisGptLanding" element={<ArcisGptLanding />} />
-                <Route path="/status" element={<ServerStatus />} />
-                {/* Add more routes here */}
-                <Route path="/notFound" element={<NotFound />} />
-                <Route path="*" element={<Navigate to="/notFound" replace />} />
-              </Routes>
+                  <Route
+                    path="/notification"
+                    element={
+                      <ProtectedRoute>
+                        <AlertNotificationMobile />
+                      </ProtectedRoute>
+                    }
+                  />
+
+                  <Route
+                    path="/abd"
+                    element={
+                      <ProtectedRoute>
+                        <Abd />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/arcisGptLanding"
+                    element={<ArcisGptLanding />}
+                  />
+                  <Route path="/status" element={<ServerStatus />} />
+                  {/* Add more routes here */}
+                  <Route path="/notFound" element={<NotFound />} />
+                  <Route
+                    path="*"
+                    element={<Navigate to="/notFound" replace />}
+                  />
+                </Routes>
+              </Suspense>
             </Box>
           </Flex>
         </Flex>

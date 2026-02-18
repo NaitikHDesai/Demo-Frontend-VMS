@@ -95,8 +95,8 @@ const Others = () => {
   );
 
   const imageSrc = useColorModeValue(
-    "/images/ArcisAiLogo.png",
-    "/images/ArcisAiLogoDark.png"
+    "/images/ArcisAiLogo.webp",
+    "/images/ArcisAiLogoDark.webp"
   );
 
   const modalOverlayBg = useColorModeValue(
@@ -169,6 +169,7 @@ const Others = () => {
           onContextMenu={(e) => e.preventDefault()}
           // boxSize={"120px"}
           // margin={"0 0 0 auto"}
+          loading="lazy"
           objectFit={"cover"}
         />
         {/* <br /> */}

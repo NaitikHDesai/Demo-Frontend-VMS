@@ -87,8 +87,8 @@ const Signup = () => {
   );
 
   const imageSrc = useColorModeValue(
-    "/images/ArcisAiLogo.png",
-    "/images/ArcisAiLogoDark.png"
+    "/images/ArcisAiLogo.webp",
+    "/images/ArcisAiLogoDark.webp"
   );
 
   const toast = useToast();
@@ -326,12 +326,13 @@ const Signup = () => {
           color={useColorModeValue("black", "white")}
         >
           <Image
-            src={"./images/sideImage2.png"}
+            src={"/images/sideImage2.webp"}
             alt="Login Image"
             objectFit="contain"
             h="80vh"
             draggable="false"
             onContextMenu={(e) => e.preventDefault()}
+            loading="lazy"
           />
         </Box>
 
@@ -366,6 +367,7 @@ const Signup = () => {
                   objectFit={"contain"}
                   draggable="false"
                   onContextMenu={(e) => e.preventDefault()}
+                  loading="lazy"
                 />
               </Box>
               {/* <IconButton

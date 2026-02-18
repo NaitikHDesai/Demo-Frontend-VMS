@@ -49,6 +49,7 @@ const ImageGalleryModal = ({ isOpen, onClose, img }) => {
                       borderRadius="md"
                       objectFit="cover"
                       width="100%"
+                      loading="lazy"
                     />
                   </Box>
                 );

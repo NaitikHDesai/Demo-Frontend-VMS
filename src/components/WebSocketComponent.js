@@ -22,11 +22,10 @@ import theme from "../theme";
 import { useNavigate } from "react-router-dom";
 import { useAlert } from "../context/AlertContext";
 
-
-
 const WebSocketComponent = () => {
   const email = localStorage.getItem("email"); // Get the logged-in user's email
-  const socketURL = `wss://alert.arcisai.io:5082`; // WebSocket URL
+  // const socketURL = `wss://alert.arcisai.io:5082`; // WebSocket URL
+  const socketURL = process.env.REACT_APP_SOCKET_URL;
   const toast = useToast();
   const navigate = useNavigate();
   const isMobile = () => window.innerWidth < 992;
@@ -35,22 +34,25 @@ const WebSocketComponent = () => {
 
   const buttonBG = useColorModeValue(
     theme.colors.custom.primary,
-    theme.colors.custom.darkModePrimary
+    theme.colors.custom.darkModePrimary,
   );
 
   const toastBg = useColorModeValue(
     theme.colors.custom.dashboardCardLight,
-    theme.colors.custom.lightSecondaryText
+    theme.colors.custom.lightSecondaryText,
   );
 
   const buttonColor = useColorModeValue(
     theme.colors.custom.lightModeText,
-    theme.colors.custom.darkModeText
+    theme.colors.custom.darkModeText,
   );
 
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [alertData, setAlertData] = useState(null);
-  const offlineImage = useColorModeValue("/images/offline-alert-light.png", "/images/offline-alert-dark.png");
+  const offlineImage = useColorModeValue(
+    "/images/offline-alert-light.png",
+    "/images/offline-alert-dark.png",
+  );
 
   const formatEventType = (eventType, deviceSN, timeStamp) => {
     const formattedTime = new Date(timeStamp).toLocaleString();
@@ -72,7 +74,7 @@ const WebSocketComponent = () => {
       case "UNATTENDED":
         return `Unattended Object Alert! A new object has appeared in a restricted area on ${deviceSN} at ${formattedTime}.`;
       case "Offline":
-        return `Your camera ${deviceSN} went offline at ${formattedTime}.`
+        return `Your camera ${deviceSN} went offline at ${formattedTime}.`;
       default:
         return `Alert received from ${deviceSN} at ${formattedTime}.`;
     }
@@ -91,6 +93,7 @@ const WebSocketComponent = () => {
       reconnectionDelay: 3000, // Initial delay between attempts (3 seconds)
       reconnectionDelayMax: 5000, // Maximum delay between attempts (5 seconds)
     });
+
 
     socket.on("connect", () => {
       // console.log("Socket.IO connection established");
@@ -120,59 +123,63 @@ const WebSocketComponent = () => {
         };
 
         {
-          data.eventType === "Offline" ?
-            toast({
-              title: "AI Alert",
-              status: "info",
-              duration: 3500,
-              isClosable: true,
-              position: isMobile() ? "top-center" : "top-right",
+          data.eventType === "Offline"
+            ? toast({
+                title: "AI Alert",
+                status: "info",
+                duration: 3500,
+                isClosable: true,
+                position: isMobile() ? "top-center" : "top-right",
 
-              render: ({ onClose }) => (
-                <>
-                  <Box
-                    color={buttonColor}
-                    pl={4}
-                    pr={4}
-                    pb={4}
-                    pt={3}
-                    w={"100%"}
-                    maxW={"300px"}
-                    h="auto"
-                    // maxH={'90vh'}
-                    bg={toastBg}
-                    borderRadius="10px"
-                    boxShadow="lg"
-                    transition="all 0.3s ease"
-                    _hover={{ boxShadow: "xl" }} // Adds a hover effect for interaction
-                  >
-                    <Flex justifyContent="space-between" alignItems="center">
-                      <Text fontWeight="bold" fontSize="lg" color={buttonColor}>
-                        {data.eventType}
-                      </Text>
-                      <CloseButton onClick={onClose} size={"sm"} />
-                    </Flex>
+                render: ({ onClose }) => (
+                  <>
+                    <Box
+                      color={buttonColor}
+                      pl={4}
+                      pr={4}
+                      pb={4}
+                      pt={3}
+                      w={"100%"}
+                      maxW={"300px"}
+                      h="auto"
+                      // maxH={'90vh'}
+                      bg={toastBg}
+                      borderRadius="10px"
+                      boxShadow="lg"
+                      transition="all 0.3s ease"
+                      _hover={{ boxShadow: "xl" }} // Adds a hover effect for interaction
+                    >
+                      <Flex justifyContent="space-between" alignItems="center">
+                        <Text
+                          fontWeight="bold"
+                          fontSize="lg"
+                          color={buttonColor}
+                        >
+                          {data.eventType}
+                        </Text>
+                        <CloseButton onClick={onClose} size={"sm"} />
+                      </Flex>
 
-                    <Flex alignItems="center" mt={2} mb={2}>
-                      <Text
-                        fontSize={"12px"}
-                        fontWeight={400}
-                        lineHeight={"normal"}
-                        mr={2}
-                        color={buttonColor}
-                      >
-                        {eventType}
-                      </Text>
-                      <Image
-                        src={offlineImage}
-                        alt="event-icon"
-                        w={"20%"}
-                        h={"auto"}
-                        objectFit="contain" // Ensures the image fits well inside its container
-                      />
-                    </Flex>
+                      <Flex alignItems="center" mt={2} mb={2}>
+                        <Text
+                          fontSize={"12px"}
+                          fontWeight={400}
+                          lineHeight={"normal"}
+                          mr={2}
+                          color={buttonColor}
+                        >
+                          {eventType}
+                        </Text>
+                        <Image
+                          src={offlineImage}
+                          alt="event-icon"
+                          w={"20%"}
+                          h={"auto"}
+                          objectFit="contain" // Ensures the image fits well inside its container
+                        />
+                      </Flex>
 
-                    {/* <Button
+                      {/* <Button
                       size="xs"
                       color={buttonColor}
                       onClick={() => {
@@ -187,26 +194,27 @@ const WebSocketComponent = () => {
                     >
                       Details
                     </Button> */}
-                  </Box>
-                </>
-              ),
-            })
-
-            :
-
-            addNotification({
-              id: timeStamp,
-              type: "info",
-              eventType: data.eventType || "Alert",
-              cameraName: data.cameraname || "Unknown camera",
-              time: timeStamp,
-              description: formatEventType(data.eventType, data.cameraname || "N/A", timeStamp),
-              imageUrl: data.imageUrl
-                ? `https://alert.arcisai.io${data.imageUrl}`
-                : "N/A",
-              alertType: data.alertType || 'N/A',
-              // rawData: data // Optional: store full raw data from socket if needed
-            });
+                    </Box>
+                  </>
+                ),
+              })
+            : addNotification({
+                id: timeStamp,
+                type: "info",
+                eventType: data.eventType || "Alert",
+                cameraName: data.cameraname || "Unknown camera",
+                time: timeStamp,
+                description: formatEventType(
+                  data.eventType,
+                  data.cameraname || "N/A",
+                  timeStamp,
+                ),
+                imageUrl: data.imageUrl
+                  ? `https://alert.arcisai.io${data.imageUrl}`
+                  : "N/A",
+                alertType: data.alertType || "N/A",
+                // rawData: data // Optional: store full raw data from socket if needed
+              });
         }
       }
     });
@@ -226,23 +234,23 @@ const WebSocketComponent = () => {
     window.addEventListener("disconnectSocket", () => {
       socket.disconnect();
       socket.io.opts.reconnection = false;
-      console.log("Socket disconnected as user logged out");
+      // console.log("Socket disconnected as user logged out");
     });
 
     // Cleanup WebSocket connection on component unmount
     return () => {
       socket.disconnect();
-      window.removeEventListener("disconnectSocket", () => { });
+      window.removeEventListener("disconnectSocket", () => {});
     };
   }, [email, socketURL, toast]);
 
   const modalOverlayBg = useColorModeValue(
     "rgba(255, 255, 255, 0.85)",
-    "rgba(0, 0, 0, 0.85)"
+    "rgba(0, 0, 0, 0.85)",
   );
   const modalBoxShadow = useColorModeValue(
     "0 8px 40px rgba(0, 0, 0, 0.3)",
-    "0 8px 40px rgba(0, 0, 0, 0.3)"
+    "0 8px 40px rgba(0, 0, 0, 0.3)",
   );
 
   return (

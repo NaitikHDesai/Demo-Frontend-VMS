@@ -98,6 +98,7 @@ function MobileBottomNav({ isMobileView }) {
                   alt={`${item.label} Icon`}
                   boxSize="60px"
                   draggable="false"
+                  loading="lazy"
                 />
               </Box>
             );

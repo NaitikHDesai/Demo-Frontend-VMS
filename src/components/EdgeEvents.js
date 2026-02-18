@@ -726,6 +726,7 @@ function EdgeEvents() {
                         cursor={"pointer"}
                         draggable="false"
                         onContextMenu={(e) => e.preventDefault()}
+                        loading="lazy"
                       />
 
                       {/* Event type icons */}

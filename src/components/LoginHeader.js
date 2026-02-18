@@ -24,8 +24,8 @@ const LoginHeader = () => {
   const { colorMode, toggleColorMode } = useColorMode();
   const { isOpen, onOpen, onClose } = useDisclosure();
   const imageSrc = useColorModeValue(
-    "/images/ArcisAiLogo.png",
-    "/images/ArcisAiLogoDark.png"
+    "/images/ArcisAiLogo.webp",
+    "/images/ArcisAiLogoDark.webp"
   );
 
   const modalOverlayBg = useColorModeValue(
@@ -61,6 +61,7 @@ const LoginHeader = () => {
               maxW="150px"
               draggable="false"
               onContextMenu={(e) => e.preventDefault()}
+              loading="lazy"
             />
           </Flex>
 

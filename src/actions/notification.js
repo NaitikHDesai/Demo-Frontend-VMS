@@ -6,7 +6,7 @@ export const registerPushNotifications = async () => {
 
   // Request permission for push notifications
   const permissionStatus = await PushNotifications.requestPermissions();
-  console.log("Permission status:", permissionStatus);
+  // console.log("Permission status:", permissionStatus);
 
   if (permissionStatus.receive === "granted") {
     await PushNotifications.register();
@@ -19,7 +19,7 @@ export const registerPushNotifications = async () => {
       let email = null;
       try {
         const profileResponse = await userProfile();
-        console.log("Profile response:", profileResponse);
+        // console.log("Profile response:", profileResponse);
         if (profileResponse && profileResponse.data && profileResponse.data.email) {
           email = profileResponse.data.email;
         }
@@ -34,7 +34,7 @@ export const registerPushNotifications = async () => {
         // Send the token and email to your backend
         try {
           const response = await fetch(
-            "https://alert.arcisai.io:5082/save-token",
+             `${process.env.REACT_APP_SOCKET_URL}/save-token`,
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },

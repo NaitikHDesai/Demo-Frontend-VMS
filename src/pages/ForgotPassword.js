@@ -55,8 +55,8 @@ const ForgotPassword = () => {
   );
 
   const imageSrc = useColorModeValue(
-    "/images/ArcisAiLogo.png",
-    "/images/ArcisAiLogoDark.png"
+    "/images/ArcisAiLogo.webp",
+    "/images/ArcisAiLogoDark.webp"
   );
 
   const showToast = (msg, status, id) => {
@@ -158,7 +158,7 @@ const ForgotPassword = () => {
         h="100%"
       >
         <Image
-          src={"./images/sideImage2.png"}
+          src={"./images/sideImage2.webp"}
           alt="Login Image"
           objectFit="contain"
           display={"flex"}
@@ -167,6 +167,7 @@ const ForgotPassword = () => {
           h="80vh"
           draggable="false"
           onContextMenu={(e) => e.preventDefault()}
+          loading="lazy"
           // w="100%"
         />
       </Box>
@@ -196,6 +197,7 @@ const ForgotPassword = () => {
               objectFit={"contain"}
               draggable="false"
               onContextMenu={(e) => e.preventDefault()}
+              loading="lazy"
             />
           </Box>
 
