@@ -76,11 +76,8 @@ function DeleteAccountModal({ isOpen, onClose }) {
   );
 
   const handleDelete = async () => {
-    // console.log(inputEmail, password);
     try {
       const response = await deleteAccount(inputEmail, password);
-
-      // console.log(response);
 
       // Check if the response was successful
       if (response.success) {

@@ -92,7 +92,7 @@ const Grouping = () => {
       label: `${camera.name} `, // Value (Name + ID for display)
     }));
     setDidDropdown(cameraDropdownOptions);
-    // console.log("getAllCameras", didDropdown);
+
     setActiveModal(modal);
     onOpen();
   };
@@ -154,20 +154,16 @@ const Grouping = () => {
     setIsLoading(true);
     const response = await getGroup();
     setGroupData(response.data || []);
-    // console.log("responsee", response);
+
     setIsLoading(false);
   };
 
-  const handleGroupView = (deviceIds) => {
-    // console.log("group", deviceIds);
-  };
 
   useEffect(() => {
     fetchData();
   }, []);
 
   const handleSelectChange = (selected) => {
-    // console.log("Selected:", selected);
     setSelectedDids(selected);
   };
 
@@ -188,7 +184,7 @@ const Grouping = () => {
   const searchGroup = async () => {
     setIsLoading(true);
     const response = await getGroup(search);
-    // console.log("response", response);
+
     setGroupData(response.data || []);
     setIsLoading(false);
   };

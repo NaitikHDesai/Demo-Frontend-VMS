@@ -58,7 +58,6 @@ const callFlushAll = async () => {
 };
 
 export const addDevice = async (name, deviceId, cameraUserName, cameraPassword, credentialOption) => {
-  console.log("changeCameraCredentials", cameraUserName, cameraPassword);
   const key = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_SECRET_KEY);
   const iv = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_IV);
 
@@ -99,13 +98,7 @@ export const getSingleCamera = async (deviceId) => {
 };
 
 export const getAllCameras = async (page, itemsPerPage, search, status) => {
-  // console.log(
-  //   "getAllCameras called with params:",
-  //   page,
-  //   itemsPerPage,
-  //   search,
-  //   status
-  // );
+
   const params = {
     page: page,
     limit: itemsPerPage,
@@ -217,7 +210,7 @@ export const getMultipleCameras = async (page, limit) => {
         limit: limit,
       },
     });
-    // console.log("getMultipleCameras",response);
+
     return response;
   } catch (error) {
     return { success: false, message: error.response };
@@ -236,7 +229,7 @@ export const dashboardData = async () => {
 export const getOnlineCameras = async () => {
   try {
     const response = await instance.get("/getOnlineCamera");
-    // console.log("getOnlineCameras",response);
+
     return response.data;
   } catch (error) {
     return { success: false, message: error.response };
@@ -308,7 +301,6 @@ export const getMuteNotication = async (deviceId) => {
 export const setImageUrll = async (deviceId) => {
   const fallbackImage = "https://view.arcisai.io/images/icon2.png";
   const imageUrl = `https://media.arcisai.io/snap/DVR/RTSP-${deviceId}`;
-  // console.log("imageUrl:", imageUrl);
   const saveImageToDB = async (imageUrl) => {
     try {
       await instance.post("/saveDeviceImage", {

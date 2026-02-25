@@ -46,9 +46,7 @@ const ResetPassword = () => {
   const toast = useToast();
   const navigate = useNavigate();
   const bgColor = useColorModeValue("custom.primary", "custom.darkModePrimary");
-  useEffect(() => {
-    // console.log("Decoded Token:", decodedToken); // Log the original token
-  });
+
   const handleResetPassword = async () => {
     try {
       const forgot = await resetPassword(token, password, confirmPassword);
@@ -89,7 +87,6 @@ const ResetPassword = () => {
     const checkLoginStatus = async () => {
       // Verify token
       const verifyTok = await verifytok();
-      // console.log(verifyTok);
 
       // Handle token verification result
       if (verifyTok === null) {

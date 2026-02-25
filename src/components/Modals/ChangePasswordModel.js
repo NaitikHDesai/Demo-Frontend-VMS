@@ -90,7 +90,6 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
 
       // Check if the password update was successful
       if (response.success === true) {
-        // console.log("Password updated successfully");
 
         // Toast notification
         toast({

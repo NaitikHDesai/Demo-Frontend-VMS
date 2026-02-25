@@ -53,13 +53,10 @@ function RemoveSharedCameraModal({
 
   const email = localStorage.getItem("email");
   const handleRemoveSharedCamera = async () => {
-    // console.log("he;llo", selectedEmailId);
     try {
       // Use emailId if it exists; otherwise, fallback to email
       const emailToUse = selectedEmailId || email;
-      // // console.log("emailToUse", emailToUse);
       const response = await removeSharedCamera(emailToUse, selectedDeviceId);
-      // // console.log("removeSharedCamera", response);
 
       fetchSharedCameras();
       setSelectedDeviceId(null);

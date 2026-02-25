@@ -549,17 +549,17 @@ function CameraSettingModal({
             // console.log("getOta", checkOtaStatus);
             // Extract firmware version after the second underscore
             const currentFirmware =
-              checkOtaStatus?.data?.localConfig?.firmware?.split("_")[2] ||
+              checkOtaStatus?.data?.currentFirmware?.split("_")[2] ||
               "N/A";
 
             const latestFirmware =
-              checkOtaStatus?.data?.firmwareVersion || "N/A";
+              checkOtaStatus?.data?.new_availableFirmware || "N/A";
 
             setOtaVersion(currentFirmware);
             setUpdateFirmwareButton(
               checkOtaStatus &&
-              checkOtaStatus.data?.data !== "version up to date" &&
-              currentFirmware !== latestFirmware
+                checkOtaStatus.data?.data !== "version up to date" &&
+                currentFirmware !== latestFirmware,
             );
           } finally {
             setOtaLoading(false);

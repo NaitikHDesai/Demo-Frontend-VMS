@@ -197,7 +197,6 @@ function CloudEvents() {
     setPageNumber(1);
     const date = new Date(newDate);
     const formattedDate = formatDate(date);
-    // console.log("Selected Date:", formattedDate);
     setSelectedDate(formattedDate);
   };
 
@@ -231,12 +230,10 @@ function CloudEvents() {
         fromTime,
         toTime
       );
-      // console.log("Cloud Images for :", cloudImage);
       setCloudPages(cloudImage.totalPages);
 
       // Ensure `allData` is always an array before setting the state
       setImage(cloudImage.allData || []); // Use empty array if no data
-      // console.log("Cloud Images:", image);
       // setIsCloudModalOpen(false);
     } catch (error) {
       console.error("Error fetching cloud images:", error);
@@ -272,7 +269,6 @@ function CloudEvents() {
         from,
         to
       );
-      // console.log("Cloud Images:", cloudImage);
       setCloudPages(cloudImage.totalPages);
       setImage(cloudImage.allData || []); // Use empty array if no data
       setIsApplied(false);
@@ -332,7 +328,6 @@ function CloudEvents() {
         toTime
       );
 
-      // console.log("Cloud Apply Images:", filteredResponse);
       setCloudPages(filteredResponse.totalPages);
       setImage(filteredResponse.allData || []); // Use empty array if no data
       setIsCloudModalOpen(false);

@@ -82,7 +82,6 @@ function ImageMask({ screenshotUrl, device }) {
         dvr_plan: `DVR`,
       })
       .then((response) => {
-        // console.log("Processed Images:", response.data.similar_images);
 
         if (response.data && response.data.similar_images) {
           setProcessedImages(response.data.similar_images); // Set processed images

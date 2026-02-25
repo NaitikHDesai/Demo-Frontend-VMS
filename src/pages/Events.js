@@ -98,12 +98,10 @@ const Events = () => {
   const [cloudPages, setCloudPages] = useState(1);
 
   const handleNextPage = () => {
-    // console.log("pages :: ", pageNumber, cloudPages);
     if (pageNumber < cloudPages) {
       const nextPage = pageNumber + 1;
       setPageNumber(nextPage); // Update state
     }
-    // console.log("page number :: ", pageNumber);
   };
 
   const handlePrevPage = () => {

@@ -43,7 +43,6 @@ export const getReports = async (deviceId, date) => {
         date,
       },
     });
-    // console.log("getReports:", response);
     return response.data;
   } catch (error) {
     throw error;
@@ -67,7 +66,6 @@ export const getTabluarReport = async (
         limitPerPage,
       },
     });
-    // console.log("responseTabluar :", response);
     return response.data;
   } catch (error) {
     throw error;

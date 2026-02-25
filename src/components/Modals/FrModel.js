@@ -34,7 +34,6 @@ import { deleteFace, getUploadUrl } from "../../actions/aiActions";
 import { AiOutlineInfo } from "react-icons/ai";
 
 function FrModel({ isOpen, onClose, plan }) {
-  // console.log("hello", plan);
   const [name, setName] = useState("");
   const [enrollUrl, setEnrollUrl] = useState([]);
   const [selectedFiles, setSelectedFiles] = useState([]); // store the 3 image files
@@ -173,9 +172,7 @@ function FrModel({ isOpen, onClose, plan }) {
   const getFaces = async () => {
     try {
       const response = await getAllFaces();
-      console.log("Faces response:", response.data.frData);
       setFrData(response.data); // <-- extract the array
-      // console.log("Faces:", response.data);
     } catch (error) {
       console.error("Error fetching faces:", error);
     }

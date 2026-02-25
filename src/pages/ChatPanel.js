@@ -93,9 +93,7 @@ const ChatPanel = () => {
 
   const fetchStreamData = async () => {
     try {
-      // console.log(
-      //   `[${new Date().toLocaleTimeString()}] 🔄 Refetching stream data...`
-      // );
+
 
       const response = await axios.get(
         "https://media.arcisai.io:443/rtmp/api/list"
@@ -130,10 +128,10 @@ const ChatPanel = () => {
       );
 
       if (filteredNewItems.length > 0) {
-        // console.log("filteredNewItems", filteredNewItems);
+
         const newUrls = filteredNewItems.map((item) => item.Path);
         const newNames = filteredNewItems.map((item) => item.AppName);
-        // console.log("newNames", newNames);
+
 
         setVideoUrl((prev) => {
           const updated = [...prev, ...newUrls];

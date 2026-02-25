@@ -265,7 +265,6 @@ const Signup = () => {
     } catch (error) {
       setIsLoading(false);
       setErrorMessage("Failed to sign up"); // Handle generic error message
-      // console.log('signupresult', error);
       console.error("Error:", error);
     }
   };

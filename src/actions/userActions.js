@@ -52,8 +52,6 @@ export const login = async (email, password, isRememberMe) => {
       password: encrypted,
       rememberMe: !!isRememberMe,
     });
-
-    // console.log("LOGIN", response.data);
     return response.data;
   } catch (error) {
     console.error("Error:", error?.response?.data || error.message);
@@ -187,7 +185,6 @@ export const updatePassword = async (
 // }
 
 export const verify = async (email, otp) => {
-  // console.log(email, otp);
   try {
     const response = await instance.post(`/verify`, {
       email: email,
@@ -233,7 +230,6 @@ export const verifyMobileOtpForChangeMobile = async (email, otp) => {
 
     return response.data;
   } catch (error) {
-    console.log("Error", error)
     throw error;
     // return { success: false, data: error.er };
   }
@@ -243,8 +239,7 @@ export const logout = async () => {
   try {
     // 🔥 trigger custom event to disconnect socket
     window.dispatchEvent(new Event("disconnectSocket"));
-    const response = await instance.get("/logout", {});
-    // console.log("LOGOUT", response);
+    const response = await instance.get("/logout", {});;
     localStorage.clear();
     return response.data;
   } catch (error) {
@@ -287,12 +282,10 @@ export const sendOtp = async (email) => {
 };
 export const verifyOtp = async (email, otp) => {
   try {
-    // console.log(email, otp);
     const response = await instance.post("/verifyOtp", {
       email: email,
       otp: otp,
     });
-    // console.log(response.data);
     return response.data;
   } catch (error) {
     console.error(error);
@@ -372,12 +365,10 @@ export const updateFirmwareReaction = async (value) => {
 };
 
 export const sendLoginVeirfyEmail = async (email) => {
-  // console.log("email: ", email);
   try {
     const response = await instance.post("/sendLoginOtpEmail", {
       email: email,
     });
-    // console.log(response.data);
     return response.data;
   } catch (error) {
     console.error("Error:", error?.response?.data || error.message);
@@ -390,7 +381,6 @@ export const sendLoginVeirfyEmail = async (email) => {
 
 export const verifyLoginUserWithOtp = async (email, otp, isRememberMe) => {
   try {
-    // console.log("email: ", email, " otp: ", otp);
     const response = await instance.post("/verifyLoginUserWithOtp", {
       email: email,
       otp: otp,

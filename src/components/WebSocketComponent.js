@@ -101,7 +101,6 @@ const WebSocketComponent = () => {
     socket.on("alert", (data) => {
       // incrementAlertCount(); // 🔴 increments real-time alert count
 
-      // console.log("Received Socket.IO message:", data);
       // Check if the alert matches the logged-in user's email
       if (data.email === email) {
         // Format the alert data
@@ -234,7 +233,6 @@ const WebSocketComponent = () => {
     window.addEventListener("disconnectSocket", () => {
       socket.disconnect();
       socket.io.opts.reconnection = false;
-      // console.log("Socket disconnected as user logged out");
     });
 
     // Cleanup WebSocket connection on component unmount

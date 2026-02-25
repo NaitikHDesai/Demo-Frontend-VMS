@@ -43,6 +43,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import { AlertProvider } from "./context/AlertContext";
 
 import NotFound from "./pages/NotFound";
+import { blockMobileBrowser } from "./utils/blockMobileBrowser";
+import useAndroidBackButton from "./hooks/useAndroidBackButton";
 
 const WebSocketComponent = lazy(() =>
   import("./components/WebSocketComponent"),
@@ -68,179 +70,10 @@ const Abd = lazy(() => import("./pages/Abd"));
 const ArcisGptLanding = lazy(() => import("./pages/ArcisGptLanding"));
 const ServerStatus = lazy(() => import("./pages/ServerStatus"));
 
-// Add at the top of App.js (before MainApp etc.)
-(function () {
-  function isMobileWebBrowser() {
-    const ua = navigator.userAgent || navigator.vendor || window.opera;
-    const isAndroidUA = /android/i.test(ua);
-    const isIOSUA = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-    const isMobileUAString = isAndroidUA || isIOSUA;
-
-    let isLikelyWebView = false;
-    if (isAndroidUA) {
-      if (/\bwv\b/.test(ua)) isLikelyWebView = true;
-      else if (
-        ua.includes("Version/") &&
-        ua.includes("Mobile") &&
-        !/Chrome\/[0-9]{2,}/.test(ua) &&
-        !ua.includes("Firefox") &&
-        !ua.includes("EdgA") &&
-        !ua.includes("OPR/")
-      )
-        isLikelyWebView = true;
-      if (/(FBAN|FBAV|Instagram)/i.test(ua)) isLikelyWebView = true;
-    } else if (isIOSUA) {
-      if (ua.includes("Mobile/") && !ua.includes("Safari/"))
-        isLikelyWebView = true;
-      if (/(FBAN|FBAV|Instagram)/i.test(ua)) isLikelyWebView = true;
-    }
-
-    if (isLikelyWebView) return false;
-
-    const hasTouch =
-      "ontouchstart" in window ||
-      (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) ||
-      (window.matchMedia && window.matchMedia("(pointer:coarse)").matches);
-    const minScreenDimension = Math.min(
-      window.screen.width,
-      window.screen.height,
-    );
-    const isSmallPhysicalScreen = minScreenDimension < 768;
-
-    if (hasTouch && isSmallPhysicalScreen) return true;
-    if (isMobileUAString) return true;
-
-    const platform = navigator.platform?.toLowerCase() || "";
-    if (
-      hasTouch &&
-      (platform.includes("iphone") ||
-        platform.includes("ipad") ||
-        platform.includes("android") ||
-        platform.startsWith("linux arm"))
-    )
-      return true;
-
-    return false;
-  }
-
-  function getMobilePlatform() {
-    const ua = navigator.userAgent || navigator.vendor || window.opera;
-    if (/android/i.test(ua)) return "android";
-    if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) return "ios";
-    return null;
-  }
-
-  try {
-    if (isMobileWebBrowser()) {
-      const iosLink = "https://apps.apple.com/in/app/arcisai/id6743403804";
-      const androidLink =
-        "https://play.google.com/store/apps/details?id=com.arcisadiance.app";
-      const platform = getMobilePlatform();
-
-      // Build overlay
-      const blocker = document.createElement("div");
-      blocker.id = "blocked-page";
-      blocker.style.cssText = `
-        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-        background: white; color: black;
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        z-index: 999999;
-        padding: 20px; text-align: center;
-      `;
-      blocker.innerHTML = `
-        <img 
-          src="https://view.arcisai.io/images/ArcisAiLogo.png" 
-          alt="Logo" 
-          style="width: 40vw; height: auto; margin-bottom: 2vh;" 
-          draggable="false" 
-          oncontextmenu="event.preventDefault()"
-        />
-        <div style="font-weight:700; font-size:6vw; margin-bottom:2vh;">Access Restricted</div>
-        <div style="font-size:4.5vw; color:#555; max-width:75vw; margin-bottom:2vh;">
-          This service is not available in mobile browsers. Please download the ArcisAI App to continue.
-        </div>
-        <div style="font-size:4vw; font-weight:500; color:#333; margin-bottom:2vh;">Available on both</div>
-        <div style="display:flex; flex-direction:column; gap:10px; width:45vw;">
-          <a href="${iosLink}" target="_blank" rel="noopener noreferrer">
-            <img 
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/640px-Download_on_the_App_Store_Badge.svg.png" 
-              alt="Download on the App Store" 
-              style="width:100%; height:auto; display:block;"
-              draggable="false"
-              oncontextmenu="event.preventDefault()"
-            />
-          </a>
-          <a href="${androidLink}" target="_blank" rel="noopener noreferrer">
-            <img 
-              src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-              alt="Get it on Google Play"
-              style="width:100%; height:auto; display:block;"
-              draggable="false"
-              oncontextmenu="event.preventDefault()"
-            />
-          </a>
-        </div>
-      `;
-
-      document.body.innerHTML = ""; // clear existing content
-      document.body.appendChild(blocker);
-      document.title = "Access Restricted";
-
-      // ✅ Early exit: just stop running more JS
-      return;
-    }
-  } catch (e) {
-    console.error("Error in mobile blocking script:", e);
-  }
-})();
+blockMobileBrowser();
 
 function MainApp() {
-  const navigate = useNavigate();
-  const backPressCount = useRef(0);
-
-  useEffect(() => {
-    let CapacitorApp;
-    let Capacitor;
-
-    const setupBackHandler = async () => {
-      const core = await import("@capacitor/core");
-      const app = await import("@capacitor/app");
-
-      Capacitor = core.Capacitor;
-      CapacitorApp = app.App;
-
-      if (Capacitor.getPlatform() === "android") {
-        CapacitorApp.addListener("backButton", () => {
-          if (
-            window.location.pathname === "/dashboard" ||
-            window.location.pathname === "/login" ||
-            window.location.pathname === "/"
-          ) {
-            CapacitorApp.exitApp();
-            return;
-          }
-
-          backPressCount.current += 1;
-
-          if (backPressCount.current === 1) {
-            navigate(-1);
-          } else if (backPressCount.current === 2) {
-            navigate("/dashboard");
-          } else if (backPressCount.current >= 3) {
-            CapacitorApp.exitApp();
-          }
-        });
-      }
-    };
-
-    setupBackHandler();
-
-    return () => {
-      if (CapacitorApp) {
-        CapacitorApp.removeAllListeners();
-      }
-    };
-  }, [navigate]);
+  useAndroidBackButton();
 
   const [isSidebarExpanded, setSidebarExpanded] = useState(true);
   const [isLandscape, setIsLandscape] = useState(
@@ -650,21 +483,21 @@ function App() {
   const [isOffline, setIsOffline] = useState(false);
 
   useEffect(() => {
-    const checkNetwork = async () => {
+    let handler;
+
+    const init = async () => {
       const status = await Network.getStatus();
       setIsOffline(!status.connected);
+
+      handler = await Network.addListener("networkStatusChange", (status) => {
+        setIsOffline(!status.connected);
+      });
     };
 
-    // Initial check
-    checkNetwork();
-
-    // Listen for changes
-    const handler = Network.addListener("networkStatusChange", (status) => {
-      setIsOffline(!status.connected);
-    });
+    init();
 
     return () => {
-      handler.remove();
+      handler?.remove?.();
     };
   }, []);
 

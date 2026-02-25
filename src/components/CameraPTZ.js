@@ -64,7 +64,6 @@ const CameraPTZ = ({ deviceId, overlay }) => {
   const handlePTZControl = async (direction) => {
     try {
       const setPtzSettings = await ptzSettings(deviceId, direction);
-      // console.log("PTZ Settings:", setPtzSettings);
     } catch (error) {
       console.error("Error sending PTZ command:", error);
     }

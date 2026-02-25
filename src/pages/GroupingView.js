@@ -60,12 +60,12 @@ const GroupingView = ({ }) => {
     borderRadius: "8px",
   });
 
-  // console.log(" GroupID in View:", groupID);
+
 
   const handleGroupView = async () => {
     try {
       const response = await getCameraBasedOnGroup(groupID);
-      // console.log("repsonse getGroupStreamDetails", response);
+
       setGroupName(response.groupName);
       setGroupDetails(response.streamData);
 

@@ -76,7 +76,6 @@ const ForgotPassword = () => {
     try {
       setLoading(true);
       const forgot = await forgotPassword(email); // Assuming the sendOtp function exists
-      // console.log(forgot);
       if (forgot.success) {
         // toast({
         //   title: "Link Sent",
@@ -113,7 +112,6 @@ const ForgotPassword = () => {
     const checkLoginStatus = async () => {
       // Verify token
       const verifyTok = await verifytok();
-      // console.log(verifyTok);
 
       // Handle token verification result
       if (verifyTok === null) {

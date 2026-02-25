@@ -101,14 +101,6 @@ function AiSettings({
   };
 
   useEffect(() => {
-    // console.log(
-    //   "ai setting",
-    //   deviceId,
-    //   detectionType,
-    //   enable,
-    //   lightAlert,
-    //   audioAlert
-    // );
 
     const fetchData = async () => {
       try {
@@ -121,7 +113,6 @@ function AiSettings({
           setLineCrossLightAlert(response.AlarmOut.LightAlert.Enabled);
           setOpenModal(true);
 
-          // // console.log("getLineCross", response);
         } else if (detectionType === "area_detection") {
           const response = await getAreaDetection(selectedDeviceId);
           setOpenModal(true);
@@ -134,14 +125,12 @@ function AiSettings({
 
           // setDetectArea(response.DetectRegion);
           // setAreaDuration(response.MinDuration);
-          // console.log("getAreaDetection", response);
         } else if (detectionType === "traffic_detection") {
           //   setIsTrafficModalOpen(true);
           const response = await getCustomerStats(selectedDeviceId);
           setOpenModal(true);
           setTrafficEnabled(response.Enabled);
 
-          // // console.log("getCustomerStats", response);
         } else if (detectionType === "unattended_object") {
           const response = await getUnattendedObjectDetection(selectedDeviceId);
           setOpenModal(true);
@@ -151,7 +140,6 @@ function AiSettings({
           setUnattendedLightAlert(response.AlarmOut.LightAlert.Enabled);
           setUnattendedDuration(response.Duration);
 
-          // // console.log("getunattendedobject", response);
         } else if (detectionType === "missing_object") {
           const response = await getMissingObjectDetection(selectedDeviceId);
           setOpenModal(true);
@@ -161,7 +149,6 @@ function AiSettings({
           setMissingLightAlert(response.AlarmOut.LightAlert.Enabled);
           setMissingDuration(response.Duration);
           setIsMissingModalOpen(true);
-          // // console.log("getMissing", response);
         }
       } catch (error) {
         console.error(`Failed to fetch ${detectionType} settings:`, error);
@@ -173,7 +160,6 @@ function AiSettings({
 
   const handleCloseModal = async () => {
     try {
-      // console.log("handleAISettings", activeDropdown);
       if (detectionType === "traffic_detection") {
         const trafficResponse = await setCustomerStats(
           selectedDeviceId,
@@ -182,7 +168,6 @@ function AiSettings({
           trafficDirection
         );
         setOpenModal(false);
-        // console.log("setLineCross", response);
         if (trafficResponse) {
           toast({
             title: "Traffic Detection Updated Successfully",
@@ -205,7 +190,6 @@ function AiSettings({
           direction
         );
         setOpenModal(false);
-        // console.log("setLineCross", response);
         if (lineCrossResponse) {
           toast({
             title: "Line Crossing Detection Updated Successfully",
@@ -229,7 +213,6 @@ function AiSettings({
           Action
         );
         setOpenModal(false);
-        // console.log("setAreaDetection", response);
         if (areaResponse) {
           toast({
             title: "Area Detection Updated Successfully",
@@ -252,7 +235,6 @@ function AiSettings({
           missingDuration
         );
         setOpenModal(false);
-        // console.log("setMissingObjectDetection", response);
         if (missingResponse) {
           toast({
             title: "Missing Object Detection Updated Successfully",
@@ -275,7 +257,6 @@ function AiSettings({
           unattendedDuration
         );
         setOpenModal(false);
-        // console.log("setUnattendedObjectDetection", response);
         if (unattendResponse) {
           toast({
             title: "Unattended Object Detection Updated Successfully",
@@ -292,7 +273,6 @@ function AiSettings({
 
   useEffect(() => {
     if (!enable) {
-      // console.log("handleCloseModal");
       handleCloseModal();
     }
   }, [enable]);

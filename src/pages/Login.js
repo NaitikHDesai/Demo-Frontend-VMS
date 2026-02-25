@@ -191,7 +191,6 @@ const Login = () => {
     }
     try {
       setIsLoading(true);
-      // console.log("Email:", email, otp);
       const verifyResult = await verifyOtp(email, otp); // Assuming the verifyOtp function exists
       if (verifyResult.success) {
         localStorage.setItem("name", verifyResult.name);
@@ -225,7 +224,6 @@ const Login = () => {
       setErrorMessage("");
 
       const loginResult = await login(email, password, isRememberMe);
-      // console.log("Login result:", loginResult);
       if (loginResult.success) {
         // localStorage.setItem('email', loginResult.user.email);
         navigate("/dashboard");
@@ -262,7 +260,6 @@ const Login = () => {
       setErrorMessage("");
 
       const loginResult = await verifyLoginUserWithOtp(email, otp, isRememberMe);
-      // console.log("Login result:", loginResult);
       if (loginResult.success) {
         navigate("/dashboard");
         showToast("Logged in Successfully", "success");
@@ -359,7 +356,6 @@ const Login = () => {
     const checkLoginStatus = async () => {
       // Verify token
       const verifyTok = await verifytok();
-      // console.log(verifyTok);
 
       // Handle token verification result
       if (verifyTok === null) {

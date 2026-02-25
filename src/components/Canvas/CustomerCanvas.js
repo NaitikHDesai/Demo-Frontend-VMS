@@ -222,7 +222,6 @@ const CustomerCanvas = ({
         [(x / canvasWidth) * actualWidth, (y / canvasHeight) * actualHeight],
       ];
       onCanvasData(detectLine, direction);
-      //   console.log('DetectLine:', detectLine);
     }
   };
 

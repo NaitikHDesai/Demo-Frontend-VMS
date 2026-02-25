@@ -221,7 +221,6 @@ function EdgeEvents() {
     setPageNumber(1);
     const date = new Date(newDate);
     const formattedDate = formatDate(date);
-    // console.log("Selected Date:", formattedDate);
     setSelectedDate(formattedDate);
   };
 
@@ -278,7 +277,6 @@ function EdgeEvents() {
     overridePageNumber = pageNumber
   ) => {
     if (overrideDeviceIds.length === 0) {
-      // console.log("hello override");
       setEdgeEvents([]);
       // setTypeFlags2("");
       return;
@@ -364,7 +362,6 @@ function EdgeEvents() {
         (acc, curr) => acc | parseInt(curr, 16),
         0
       );
-      // console.log("Bitwise Sum:", bitwiseSum.toString(16));
       // Convert back to hex string (optional)
       setTypeFlags2("0x" + bitwiseSum.toString(16));
 

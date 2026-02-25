@@ -158,7 +158,6 @@ function MultipleView() {
   const fetchMultipleCameras = async () => {
     try {
       const response = await getMultipleCameras(activePage, itemsPerPage);
-      console.log("response", response.data)
       setCameras(response.data || []);
       setTimeout(() => setCameras(response.data || []), 0);
     } catch (error) {

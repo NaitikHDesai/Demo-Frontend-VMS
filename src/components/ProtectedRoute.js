@@ -9,7 +9,6 @@ const ProtectedRoute = ({ children }) => {
   useEffect(() => {
     const checkLoginStatus = async () => {
       const verifyToken = await verifytok();
-      // console.log("verifyTok", verifyToken);
 
       if (verifyToken === null) {
         setIsVerified(false);

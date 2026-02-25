@@ -47,12 +47,10 @@ export const getImageInfo = async (deviceId) => {
 };
 
 export const getAudioInfo = async (deviceId) => {
-  // console.log("getAudioInfo called");
   try {
     const response = await instance.get("/getAudioInfo", {
       params: { deviceId },
     });
-    // console.log("getAudioInfo", response);
     return response.data;
   } catch (error) {
     throw error;
@@ -89,7 +87,6 @@ export const getSmartQuality = async (deviceId) => {
 export const setSmartQuality = async (deviceId, smartQuality, dataPlan) => {
   try {
     const numericDataPlan = Number(dataPlan);
-    // console.log(numericDataPlan, smartQuality, dataPlan);
 
     const response = await instance.post(
       "/setsmartQuality",
@@ -231,12 +228,7 @@ export const setMotionDetection = async (
   sensitivityLevel
 ) => {
   try {
-    // console.log(
-    //   "setMotionDetecssssssssstion",
-    //   deviceId,
-    //   enabled,
-    //   sensitivityLevel
-    // );
+
     const response = await instance.post(
       "/setMotionDetection",
       {
@@ -283,7 +275,6 @@ export const getHumanoid = async (deviceId) => {
       params: { deviceId },
     });
 
-    // console.log("response ", response);
     return response.data;
   } catch (error) {
     throw error;
@@ -298,15 +289,7 @@ export const setHumanoid = async (
   humanAudioAlert,
   humanLightAlert
 ) => {
-  // console.log(
-  //   "sesss",
-  //   deviceId,
-  //   enabled,
-  //   sensitivityLevel,
-  //   sensitivityStep,
-  //   humanAudioAlert,
-  //   humanLightAlert
-  // );
+
   try {
     const response = await instance.post(
       "/setHumanoid",
@@ -433,18 +416,7 @@ export const setAreaDetection = async (
   areaAlarmTime,
   areaDuration
 ) => {
-  // console.log(
-  //   "setAreaDetection",
-  //   deviceId,
-  //   enabled,
-  //   sensitivityLevel,
-  //   AudioAlert,
-  //   LightAlert,
-  //   detectArea,
-  //   areaDirection,
-  //   Action,
-  //    areaAlarmTime,areaDuration
-  // );
+
 
   try {
     const response = await instance.post(
@@ -613,7 +585,7 @@ export async function getSDCardData(
     });
 
     const data = await response.data;
-    // console.log(data);
+
     return data;
   } catch (error) {
     throw error;
@@ -631,17 +603,6 @@ export const edgeEvent = async (
   toTime
 ) => {
   try {
-    // console.log(
-    //   "SSSSS",
-    //   deviceId,
-    //   currentPage,
-    //   formattedDate,
-    //   TypeFlags2,
-    //   p2porigin,
-    //   pagesize,
-    //   fromTime,
-    //   toTime
-    // );
 
     const response = await instance.post(`/getEdgeEvents`, {
       deviceId,
@@ -654,7 +615,7 @@ export const edgeEvent = async (
       toTime,
     });
 
-    // console.log("hello", response);
+ 
     return response.data.data;
   } catch (error) {
     console.error(error);
@@ -711,7 +672,6 @@ export const setHumanTrackingSettings = async (
   cruiseMode
 ) => {
   try {
-    // console.log("hituhehe", deviceId, motionTracking, cruiseMode);
     const response = await instance.post(
       "/setHumanTracking",
       {
@@ -763,11 +723,7 @@ export const getOta = async (deviceId) => {
 //   END_TIME
 // ) => {
 //   try {
-//     console.log("Sending request:", {
-//       deviceId: `RTSP-${deviceId}`,
-//       Start_Time: START_TIME,
-//       End_Time: END_TIME,
-//     });
+
 
 //     const response = await axios.post(
 //       `https://${downloadUrl}`, // ✅ Fixed URL
@@ -784,7 +740,6 @@ export const getOta = async (deviceId) => {
 //       }
 //     );
 
-//     console.log("Response received, preparing download...");
 
 //     // ✅ Correctly handle video blob
 //     const videoBlob = new Blob([response.data], { type: "video/mp4" });
@@ -936,7 +891,7 @@ export const handleDownloadVideo = async (
   END_TIME
 ) => {
   try {
-    // console.log("Downlaod URL,",mediaUrl)
+
     const response = await instance.post(
       "/cloudDownloading",
       {
@@ -954,7 +909,7 @@ export const handleDownloadVideo = async (
     const fileName = `${deviceId}_${START_TIME}_${END_TIME}.mp4`;
 
     if (Capacitor.isNativePlatform()) {
-      // console.log("Detected native mobile platform");
+
 
       const reader = new FileReader();
 
@@ -968,7 +923,7 @@ export const handleDownloadVideo = async (
             directory: Directory.Documents,
           });
 
-          // console.log("✅ Video saved to Downloads folder!");
+
           alert("Video downloaded Successfully.");
         } catch (err) {
           console.error("❌ Error saving file:", err);
@@ -1064,7 +1019,7 @@ export const downloadSDCardData = async (
     const allBlobs = [];
 
     for (let t = roundedStart; t < roundedEnd; t += 600) {
-      // console.log(`Downloading chunk from ${t} to ${t + 600}`);
+
       const response = await instance.post(
         "/downloadSdCardData",
         {
@@ -1080,7 +1035,7 @@ export const downloadSDCardData = async (
 
       if (response.status === 200 && response.data.size > 0) {
         allBlobs.push(response.data);
-        // console.log(`✅ Downloaded chunk ${t} - ${t + 600}`);
+
       } else {
         console.warn(
           `❌ Failed to download chunk ${t} - ${t + 600} | Status: ${
@@ -1135,7 +1090,7 @@ export const getSdCardStatus = async (deviceId) => {
     const response = await instance.post("/getSdCardStatus", {
       deviceId,
     });
-    // console.log(response.data);
+
     return response.data;
   } catch (error) {
     return error;
@@ -1207,7 +1162,7 @@ export const ptzSettings = (deviceId, step) => {
 
 export const trafficStats = async (date, deviceId) => {
   try {
-    // console.log("trafficStats called with:", date, deviceId);
+
     const response = await instance.post("/trafficStatistics", {
       SearchMon: date,
       deviceId: deviceId,
@@ -1302,12 +1257,12 @@ export const downloadEdgeVideo = async (deviceId, startTime, endTime) => {
 
 export const activateCruiseMode = async (type, deviceId) => {
   try {
-    // console.log("snkjes",type,deviceId)
+
     const response = await instance.put("/setCruiseMode", {
       cruiseType: type,
       deviceId,
     });
-    // console.log("Preset API response:", response.data);
+
     return response.data; // return data so caller can use it
   } catch (error) {
     console.error("Error in storePreset:", error.message);
@@ -1323,7 +1278,7 @@ export const storePreset = async (num, deviceId) => {
       number: num,
       deviceId,
     });
-    // console.log("Preset API response:", response.data);
+
     return response.data; // return data so caller can use it
   } catch (error) {
     console.error("Error in storePreset:", error.message);
@@ -1338,7 +1293,7 @@ export const gotoPreset = async (num, deviceId) => {
       number: num,
       deviceId,
     });
-    // console.log("Preset API response:", response.data);
+
     return response.data; // return data so caller can use it
   } catch (error) {
     console.error("Error in storePreset:", error.message);
@@ -1353,7 +1308,7 @@ export const clearPreset = async (num, deviceId) => {
       number: num,
       deviceId,
     });
-    // console.log("Preset API response:", response.data);
+
     return response.data; // return data so caller can use it
   } catch (error) {
     console.error("Error in storePreset:", error.message);

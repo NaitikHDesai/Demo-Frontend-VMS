@@ -120,7 +120,6 @@ function GenerateTicketModel({ isOpen, onClose, fetchTickets }) {
   const fetchAllCamera = async () => {
     try {
       const response = await getAllCameras(1, 1000000);
-      // console.log("response", response);
       const cameraDropdownOptions = response.cameras.map((camera) => ({
         value: camera.deviceId, // Key (device ID)
         label: `${camera.name} `, // Value (Name + ID for display)
@@ -148,7 +147,6 @@ function GenerateTicketModel({ isOpen, onClose, fetchTickets }) {
       description,
       cameraName: selectedDids,
     };
-    // console.log("Submitted Data:", finalData);
 
     const response = await createTicket(finalData);
     if (response.success) {

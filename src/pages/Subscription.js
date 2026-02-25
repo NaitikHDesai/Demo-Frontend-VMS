@@ -182,9 +182,9 @@ const Subscription = () => {
 
   const handleDeactivate = async (deviceId, ai_name) => {
     try {
-      console.log("bcjgbwcw",deviceId,ai_name)
+
       const result = await removeAiNameFromCloudPlan(deviceId, ai_name);
-      // console.log("removeAiNameFromCloudPlan", result);
+
       if (result.success) {
         toast({
           description: "Deactivation successful",
@@ -247,7 +247,7 @@ const Subscription = () => {
     setLoading(true);
     try {
       const response = await getCloudPlans();
-      // console.log("hejfer",response)
+
       setCloudPlans(response.plans || []);
     } catch (error) {
       console.error("Error fetching cloud plans:", error);
@@ -311,13 +311,13 @@ const Subscription = () => {
   });
 
   const handleSelectChange = (selected) => {
-    // console.log("Selected:", selected);
+
     setSelectedDids(selected);
   };
 
   const openModal = async (plan) => {
     const result = await getAIPlans(plan.name);
-    // console.log("samjho", result);
+
     setAiSubscriptionPlans(result.data[0].aiFeatures);
     setStoragePlan(result.data[0].storagePlan);
     const getAllCamera = await getAllCameras(1, 100);
@@ -405,7 +405,7 @@ const Subscription = () => {
   // Toggle handler for the Switch
   const togglePlan = () => {
     setIsAnnually((prevState) => !prevState);
-    // console.log("anualllllll", isAnnually);
+
   };
 
   // PROCEED TO PAY BUTTON ONWARDS
@@ -435,7 +435,7 @@ const Subscription = () => {
 
   const handleProceedToAddress = async () => {
     // const deviceID = selectedDids.map((item) => item.value);
-    // console.log("hello", selectedDids, selectedAIOptions);
+
     // Close the first modal and open the address modal
     const result = await addOrUpdateCloudPlans(selectedDids, selectedAIOptions);
     setIsModalOpen(false);
@@ -545,14 +545,14 @@ const Subscription = () => {
       );
 
       // Handle the response from createOrder
-      // console.log("Order created successfully:", orderResponse);
+
       // You can proceed with payment flow using the returned orderResponse
 
-      // console.log("Order Response Hittu:", orderResponse.data);
+
 
       // Step 2: Get Razorpay order details from backend response
       const { id: order_id } = orderResponse.data;
-      // console.log("Order Response 2:", order_id);
+
 
       // Step 3: Open Razorpay checkout
       const options = {
@@ -630,9 +630,7 @@ const Subscription = () => {
     }
   };
 
-  const hello = function () {
-    console.log("Hello");
-  };
+
 
   // const handlePayment = async (amount) => {
   //   try {

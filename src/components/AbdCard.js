@@ -82,7 +82,6 @@ const AbdCard = ({
   refreshGroups,
   assignDevice,
 }) => {
-  // console.log("GroupId", groupID);
   const navigate = useNavigate();
   const valueColor = useColorModeValue(
     theme.colors.custom.lightModeText,
@@ -226,7 +225,6 @@ const AbdCard = ({
         // groupLocation,
         // selectedDids
       );
-      // console.log("updateGroup", response);s
       showToast(response.message, "success");
 
       refreshGroups();
@@ -245,14 +243,13 @@ const AbdCard = ({
       const response = await searchDevice(deviceId);
 
       const rawIps = response?.data?.devices || [];
-      // console.log("RAW IPs:", rawIps);
+
 
       // Extract actual IP strings
       const ips = rawIps.map((d) =>
         (d.device_ip || d.ip || d.ipAddress || "").trim().toLowerCase()
       );
 
-      // console.log("Normalized scanned IPs:", ips);
 
       // Set for UI display (store raw format)
       setSearchedIp(rawIps);
@@ -262,12 +259,8 @@ const AbdCard = ({
         ? assignDevice.map((d) => d.ip?.trim()?.toLowerCase())
         : [];
 
-      // console.log("Assigned IPs:", assignedIps);
-
       // Pre-select already assigned IPs
       const precheckedIps = ips.filter((ip) => assignedIps.includes(ip));
-      // console.log("Prechecked IPs:", precheckedIps);
-
       setTempSelectedDeviceIps(precheckedIps);
 
       // Preload credentials
@@ -284,8 +277,6 @@ const AbdCard = ({
           onvif_port: assigned?.onvif_port,
         };
       });
-
-      // console.log("Preloaded creds:", preloadedCreds);
       setDeviceCredentials(preloadedCreds);
 
       setIsScanning(false);
@@ -300,8 +291,6 @@ const AbdCard = ({
     const deviceData = JSON.parse(e.currentTarget.dataset.device);
 
     const checked = e.target.checked;
-
-    // console.log("FULL DEVICE:", deviceData);
 
     if (checked) {
       // ADD device
@@ -332,9 +321,7 @@ const AbdCard = ({
   const createConfig = async () => {
     try {
       setIsLoading(true);
-      // console.log(tempSelectedDeviceIps);
       const payload = tempSelectedDeviceIps.map((ip) => {
-        // console.log("DEVICE CREDENTIALS:", deviceCredentials[ip]);
 
         return {
           ip,
@@ -346,7 +333,6 @@ const AbdCard = ({
       });
 
       const response = await generateConfig(deviceId, payload);
-      // console.log("Generated Config Response:", response);
       showToast(response.message, "success");
     } catch (error) {
       console.error(error);
@@ -914,7 +900,6 @@ const AbdCard = ({
                   }}
                 >
                   {(ipSearch ? filteredIps : searchedIp).map((ip) => {
-                    // console.log("hello,", ip);
                     const isChecked = tempSelectedDeviceIps.includes(
                       ip.device_ip
                     );

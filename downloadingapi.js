@@ -13,7 +13,7 @@ async function startServer(req, res) {
   const REC_DIR = path.resolve(
     `/workspace/monibuca/record/mp4/DVR/${deviceId}`
   );
-  // console.log("Checking directory:", REC_DIR);
+ 
 
   try {
     // ✅ Corrected `fs.readdir` usage
@@ -37,7 +37,6 @@ async function startServer(req, res) {
       .join("\n");
     await fsPromises.writeFile(listFilePath, listContent);
 
-    // console.log(`Merging ${filteredSegments.length} MP4 files...`);
 
     const outputFilePath = path.join(REC_DIR, "merged_video.mp4");
 
@@ -112,7 +111,7 @@ async function startServerForMobile(req, res) {
       .join("\n");
     await fs.writeFile(listFilePath, listContent);
 
-    // console.log(`Merging ${filteredFiles.length} MP4 files...`);
+
 
     const ffmpegProcess = spawn("ffmpeg", [
       "-f",
@@ -144,7 +143,7 @@ async function startServerForMobile(req, res) {
     ffmpegProcess.stdout.pipe(res);
 
     ffmpegProcess.on("close", async (code) => {
-      // console.log(`FFmpeg process exited with code ${code}`);
+
       await fs.unlink(listFilePath); // Cleanup the temporary file list
     });
 

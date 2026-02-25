@@ -68,7 +68,6 @@ const GroupingCard = ({
   refreshGroups,
   isShared = false,
 }) => {
-  // console.log("GroupId", groupID);
   const navigate = useNavigate();
   const valueColor = useColorModeValue(
     theme.colors.custom.lightModeText,
@@ -188,7 +187,6 @@ const GroupingCard = ({
   });
 
   const handleSelectChange = (selected) => {
-    // console.log("Selected Devices:", selected);
     setSelectedDids(selected);
 
     // Update available options dynamically when deselecting devices
@@ -246,7 +244,6 @@ const GroupingCard = ({
         groupLocation,
         selectedDids
       );
-      // console.log("updateGroup", response);s
       showToast(response.message, "success");
 
       refreshGroups();

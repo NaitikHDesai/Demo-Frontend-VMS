@@ -120,7 +120,6 @@ function MyProfile({ isOpen, onClose }) {
     setIsLoading(true);
     try {
       const response = await userProfile();
-      // console.log("Fetched user profile:", response);
       // Make sure the response has up-to-date values
       const user = response.data;
 
@@ -253,7 +252,6 @@ function MyProfile({ isOpen, onClose }) {
         editedDetails.mobile
       );
       showToast(response.data, "info");
-      // console.log("send otppp", repsonse);
     } catch (error) {
       showToast("Failed to send OTP", "error");
       console.error("Error fetching user Details:", error);
@@ -283,7 +281,6 @@ function MyProfile({ isOpen, onClose }) {
         editedDetails.mobile,
         otp
       );
-      // console.log("handlemobileupdate", response);
       fetchUserDetails();
       closeVerifyModal();
       setFieldBeingEdited("");

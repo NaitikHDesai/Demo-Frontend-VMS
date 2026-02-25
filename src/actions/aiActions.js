@@ -61,7 +61,6 @@ export const summarizeVideo = async (
   sessionId,
   uploadedFileUrls
 ) => {
-  // console.log("summarizeVideo called with:", { query_prompt, sessionId, uploadedFileUrls });
   try {
     const response = await instance.post("/summarizeVideo", {
       query_prompt,
@@ -76,7 +75,6 @@ export const summarizeVideo = async (
 
 export const getModelNames = async (date) => {
   try {
-    console.log("selected Data");
     const response = await instance.get("/getModelNames", { params: { date } });
     return response.data;
   } catch (error) {
@@ -150,9 +148,7 @@ export const renameSessionHeader = async (sessionId, newName) => {
 // GPT Actions
 export const getGptActivatedCameras = async () => {
   try {
-    // console.log("getGptActivatedCameras");
     const response = await instance.post("/getGptActivatedCameras");
-    // console.log("getGptActivatedCameras", response.data);
     return response.data;
   } catch (error) {
     return { success: false, message: error.response };
@@ -221,7 +217,6 @@ export const vmsAgent = async (query_prompt, sessionId) => {
     });
     return response.data;
   } catch (error) {
-    // console.log("jefhe",error.response.data.message);
     // return { success: false, message: error.response.data.message };
     throw error;
   }
@@ -229,7 +224,6 @@ export const vmsAgent = async (query_prompt, sessionId) => {
 
 export const getUploadUrl = async (file) => {
   try {
-    console.log("Uploading file:", file);
     const formData = new FormData();
     formData.append("file", file); // Attach file
 
@@ -260,7 +254,6 @@ export const enrollFaced = async (enrollFace, name, deviceId) => {
       name,
       deviceId,
     });
-    // console.log(response)
     return response;
   } catch (error) {
     return { success: false, message: error.response };
@@ -268,7 +261,6 @@ export const enrollFaced = async (enrollFace, name, deviceId) => {
 };
 
 export const gptChatReaction = async (chatId, reaction) => {
-  console.log("gptChatReaction called with:", { chatId, reaction });
   try {
     const response = await instance.post("/gptChatReaction", {
       chatId: chatId,
@@ -287,7 +279,6 @@ export const getSupportResponse = async (trimmedInput, sessionId) => {
       query_prompt: trimmedInput,
       conversation_id: sessionId,
     });
-    // console.log("returning: ", response.data);
     return response.data;
   } catch (error) {
     console.error("Error fetching tickets:", error);

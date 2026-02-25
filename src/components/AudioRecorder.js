@@ -33,7 +33,6 @@ const AudioRecorder = ({ deviceId, disabled }) => {
 
         try {
           const response = await talkToCamera(formData);
-          // console.log("responseeeeej", response);s
           if (response.success) {
             toast({
               title: "Audio Sent Successfully.",

@@ -19,7 +19,7 @@ const Verify = () => {
   const handleVerify = async () => {
     try {
       const response = await verify(id);
-      // console.log(response);
+ 
       if (response.success) {
         setErrorMessage(response.data);
         setIsVerified(true);

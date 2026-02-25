@@ -54,7 +54,6 @@ const callFlushAll = async () => {
 
 export const addAbdDevice = async (name, deviceId) => {
   try {
-    console.log("Adding ABD Device:", { name, deviceId });
     const response = await instance.post("/addAbd", {
       name,
       deviceId,
@@ -111,7 +110,6 @@ export const searchDevice = async (abdId) => {
 
 export const generateConfig = async (abdDeviceId, payload) => {
   try {
-    console.log("Payload in Action", payload);
     // Prepare encryption key & initialization vector
     const secretKey = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_SECRET_KEY);
     const initializationVector = CryptoJS.enc.Utf8.parse(
@@ -157,7 +155,6 @@ export const getABDImageSettings = async (id) => {
     const response = await instance.get(`/getAbdImageSettings`, {
       params: { id }   // → ?id=123
     });
-    // console.log("ABD Imag:", response.data);
     return response.data;
   } catch (error) {
     console.error("Error fetching ABD image settings:", error);
@@ -173,13 +170,7 @@ export const setABDImageSettings = async (
   sharpness
 ) => {
   try {
-    console.log("Settings to be sent:", {
-      id,
-      brightness,
-      contrast,
-      saturation,
-      sharpness,
-    });
+
 
     const response = await instance.post(
       `/setAbdImageSettings`,
@@ -192,7 +183,6 @@ export const setABDImageSettings = async (
       }
     );
 
-    console.log("Set ABD Image Settings Response:", response.data);
     return response.data;
   } catch (error) {
     console.error("Error setting ABD image settings:", error);

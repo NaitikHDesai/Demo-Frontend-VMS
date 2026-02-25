@@ -108,7 +108,6 @@ function AbdCameraSettingsModal({
   setSelectedDeviceId,
   setActiveModal,
 }) {
-  console.log("Selected Device ID:", selectedCameraType);
   const toast = useToast();
 
   const textColor = useColorModeValue(
@@ -380,7 +379,6 @@ function AbdCameraSettingsModal({
   };
 
   const handleAreaData = (area, direction, action) => {
-    console.log("area", area, direction, action);
     setDetectArea(area);
     setAreaDirection(direction);
     setAction(action);
@@ -402,7 +400,6 @@ function AbdCameraSettingsModal({
         isClosable: true,
       });
       fetchData(); // Fetch updated data
-      // console.log("qualityResponse", qualityResponse);
     } catch (error) {
       toast({
         title: "Failed to Update Quality Settings",
@@ -424,7 +421,6 @@ function AbdCameraSettingsModal({
           //   let response = "";
           let response2 = "";
           const response = await getABDImageSettings(selectedDeviceId);
-          // console.log("ABD Image Settings Response:", response.data);
           // setIrCutMode(response2.irCutMode);
           setBrightness(response.data.brightness);
           setContrast(response.data.contrast);
@@ -433,7 +429,6 @@ function AbdCameraSettingsModal({
           setHue(response.hueLevel || 0);
           // setMirror(response.mirrorEnabled);
           // setFlip(response.flipEnabled);
-          // console.log("getVideoSettings", response2);
         } finally {
           setMediaLoading(false);
         }
@@ -468,7 +463,6 @@ function AbdCameraSettingsModal({
         }
 
         const smartQualityresponse = await getSmartQuality(selectedDeviceId);
-        // console.log("smartQualityresponse", smartQualityresponse);
         setenableSmartQuality(smartQualityresponse.smartQuality.smartQuality);
         setdataPlan(smartQualityresponse.smartQuality.dataPlan);
 
@@ -487,7 +481,6 @@ function AbdCameraSettingsModal({
             const aiResponse2 = await getHumanTracking(selectedDeviceId);
             setHumanTracking(aiResponse2.motionTracking);
             const mode = aiResponse2.cruiseMode?.toLowerCase();
-            // console.log("human tracin", mode);
 
             switch (mode) {
               case "preset":
@@ -514,7 +507,6 @@ function AbdCameraSettingsModal({
           setOtaLoading(true);
           try {
             const checkOtaStatus = await getOta(selectedDeviceId);
-            // console.log("getOta", checkOtaStatus);
             // Extract firmware version after the second underscore
             const currentFirmware =
               checkOtaStatus?.data?.localConfig?.firmware?.split("_")[2] ||
@@ -539,26 +531,22 @@ function AbdCameraSettingsModal({
       ) {
         const response = await getMotionDetection(selectedDeviceId);
         const response2 = await getMotionAudioLightAlert(selectedDeviceId);
-        // console.log("getMotionAudioLightAlert", response2);
         setMotionEnabled(response.enabled);
         setMotionSensitivity(response.detectionGrid.sensitivityLevel);
         setMotionAudioAlert(response2.AlarmSound.Enabled);
         setMotionLightAlert(response2.AlarmWhiteLight.Enabled);
         // setMotionAudioAlert(response.alarmOut.audioAlert.enabled);
         // setMotionLightAlert(response.alarmOut.lightAlert.enabled);
-        // // console.log("getMotionDetection", response);
       } else if (
         activeTab === "AI Settings" &&
         activeDropdown === "Human Detection"
       ) {
-        // // console.log("getAISettings");
         const response = await getHumanoid(selectedDeviceId);
         setHumanEnabled(response.Enabled ? response.Enabled : response.enabled);
         setHumanSensitivity(response.Sensitivity);
         setHumanSensitivityLevel(response.sensitivityStep);
         setHumanAudioAlert(response.AlarmOut.AudioAlert.Enabled);
         setHumanLightAlert(response.AlarmOut.LightAlert.Enabled);
-        // // console.log("getHumanDetection", response);
       } else if (
         activeTab === "AI Settings" &&
         activeDropdown === "Face Detection"
@@ -568,26 +556,22 @@ function AbdCameraSettingsModal({
         setFaceSensitivity(response.Sensitivity);
         setAudioAlert(response.AlarmOut.AudioAlert.Enabled);
         setLightAlert(response.AlarmOut.LightAlert.Enabled);
-        // // console.log("getFace", response);
       } else if (
         activeTab === "AI Settings" &&
         activeDropdown === "Line Crossing Detection"
       ) {
         const response = await getLineCross(selectedDeviceId);
-        // console.log("Line Cross Detection", response);
         setLineCrossEnabled(response.Enabled);
         setLineCrossSensitivity(response.Sensitivity);
         setLineCrossAudioAlert(response.AlarmOut.AudioAlert.Enabled);
         setLineCrossLightAlert(response.AlarmOut.LightAlert.Enabled);
         setDetectLine(response.DetectLine);
         setDirection(response.Direction);
-        // // console.log("getLineCross", response);
       } else if (
         activeTab === "AI Settings" &&
         activeDropdown === "Area Detection"
       ) {
         const response = await getAreaDetection(selectedDeviceId);
-        // console.log("Area Detection", response);
         setAreaEnabled(response.Enabled);
         setAreaSensitivity(response.Sensitivity);
         setAreaAudioAlert(response.AlarmOut.AudioAlert.Enabled);
@@ -597,23 +581,19 @@ function AbdCameraSettingsModal({
         setDetectArea(response.DetectRegion);
         setAreaDuration(response.MinDuration);
         setAreaAlarmTime(response.RepeatAlarmTime);
-        // console.log("getAreaDetection", response);
       } else if (
         activeTab === "AI Settings" &&
         activeDropdown === "Traffic Detection"
       ) {
         const response = await getCustomerStats(selectedDeviceId);
-        // console.log("Customer Traffice", response);
         setTrafficEnabled(response.Enabled);
         setTrafficDirection(response.Direction);
         setDetectTraffic(response.DetectLine);
-        // // console.log("getCustomerStats", response);
       } else if (
         activeTab === "AI Settings" &&
         activeDropdown === "Unattended Object"
       ) {
         const response = await getUnattendedObjectDetection(selectedDeviceId);
-        // console.log("Unattended", response);
         setUnattendedEnabled(response.Enabled);
         setUnattendedSensitivity(response.Sensitivity);
         setUnattendedAudioAlert(response.AlarmOut.AudioAlert.Enabled);
@@ -621,13 +601,12 @@ function AbdCameraSettingsModal({
         setUnattendedDuration(response.Duration);
         // setUnattendedDirection(null);
         setDetectUnattended(response.DetectAera);
-        // // console.log("getunattendedobject", response);
       } else if (
         activeTab === "AI Settings" &&
         activeDropdown === "Missing Object"
       ) {
         const response = await getMissingObjectDetection(selectedDeviceId);
-        // console.log("Missing Object", response);
+      
         setMissingEnabled(response.Enabled);
         setMissingSensitivity(response.Sensitivity);
         setMissingAudioAlert(response.AlarmOut.AudioAlert.Enabled);
@@ -635,7 +614,7 @@ function AbdCameraSettingsModal({
         setMissingDuration(response.Duration);
         setDetectMissing(response.DetectAera);
 
-        // // console.log("getMissing", response);
+      
       }
       // else if( activeTab === "Credentials" ){
       //   const response = await getUnattendedObjectDetection()
@@ -658,7 +637,6 @@ function AbdCameraSettingsModal({
     try {
       const response = await setOta(selectedDeviceId);
       setCheckStatus("");
-      // console.log("setOta", selectedDeviceId);
       if (response.data === "Please insert SD card! SD card needed") {
         const toastId = "firmware error";
         if (!toast.isActive(toastId)) {
@@ -696,7 +674,6 @@ function AbdCameraSettingsModal({
 
   const handleAISettings = async () => {
     try {
-      // console.log("handleAISettings", activeDropdown);
       if (activeDropdown === "Motion Detection") {
         const response = await setMotionDetection(
           selectedDeviceId,
@@ -710,7 +687,6 @@ function AbdCameraSettingsModal({
           motionAudioAlert,
           motionLightAlert
         );
-        // console.log("setMotionDetectionlalalalallala", response);
         toast({
           title: "Motion Settings Updated Successfully",
           status: "success",
@@ -726,7 +702,6 @@ function AbdCameraSettingsModal({
           humanAudioAlert,
           humanLightAlert
         );
-        // // console.log("setHumanoid", response);
         toast({
           title: "Human Settings Updated Successfully",
           status: "success",
@@ -741,7 +716,6 @@ function AbdCameraSettingsModal({
           audioAlert,
           lightAlert
         );
-        // console.log("setFace", response);
         toast({
           title: "Face Settings Updated Successfully",
           status: "success",
@@ -755,7 +729,6 @@ function AbdCameraSettingsModal({
           detectTraffic,
           trafficDirection
         );
-        // console.log("setLineCross", response);
         toast({
           title: "Traffic Detection Settings Updated Successfully",
           status: "success",
@@ -772,8 +745,6 @@ function AbdCameraSettingsModal({
           detectLine,
           direction
         );
-
-        // console.log("setLineCross", response);
         toast({
           title: "Line Crossing Settings Updated Successfully",
           status: "success",
@@ -793,8 +764,6 @@ function AbdCameraSettingsModal({
           areaAlarmTime,
           areaDuration
         );
-
-        // console.log("setAreaDetection", response);
         toast({
           title: "Area Detection Settings Updated Successfully",
           status: "success",
@@ -811,7 +780,6 @@ function AbdCameraSettingsModal({
           detectMissing,
           missingDuration
         );
-        // console.log("setMissingObjectDetection", response);
         toast({
           title: "Missing Object Settings Updated Successfully",
           status: "success",
@@ -828,7 +796,6 @@ function AbdCameraSettingsModal({
           detectUnattended,
           unattendedDuration
         );
-        // console.log("setUnattendedObjectDetection", response);
         toast({
           title: "Unattended Object Settings Updated Successfully",
           status: "success",
@@ -984,8 +951,6 @@ function AbdCameraSettingsModal({
          hue,
     
       );
-
-      console.log("updateVideoSettings", response);
       fetchData();
       setSelectedDeviceId(null);
       closeModal();
@@ -1119,7 +1084,6 @@ function AbdCameraSettingsModal({
         newState,
         dataPlan
       );
-      console.log("setSmartQuality", response);
       setenableSmartQuality(newState);
       setSmartQualityActiveModal(null);
       toast({

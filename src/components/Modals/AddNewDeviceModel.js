@@ -87,7 +87,6 @@ function AddNewDeviceModel({ isOpen, onClose, activeModal, closeModal }) {
 
   const MAX_CHARACTERS = 30;
   const handleScanSuccess = (text) => {
-    // console.log(text);
     setShowScanner(false);
     setDeviceId(text);
     // setScannedQRCode(text);
@@ -147,7 +146,6 @@ function AddNewDeviceModel({ isOpen, onClose, activeModal, closeModal }) {
           credentialOption
         );
       }
-      // console.log("Device added:", response);
       toast({
         // title: "Device Added",
         description: response.message,

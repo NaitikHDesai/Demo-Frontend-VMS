@@ -27,7 +27,6 @@ const AreaCanvas = ({
   existingAction,
   deviceId,
 }) => {
-  // console.log(existingCoordinates, existingDirection, existingAction, deviceId);
   const [canvasElement, setCanvasElement] = useState(null);
   const imgRef = useRef(null);
   const imgLoadedRef = useRef(false);

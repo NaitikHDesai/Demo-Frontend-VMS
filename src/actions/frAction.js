@@ -28,7 +28,7 @@ export const enrollFacedUniversal = async (enrollFace, name) => {
       enrollFace,
       name,
     });
-    // console.log(response)
+
     return response;
   } catch (error) {
    throw error;

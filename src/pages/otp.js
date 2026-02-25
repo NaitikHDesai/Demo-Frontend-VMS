@@ -94,10 +94,8 @@ const Otp = () => {
   const handleVerify = async () => {
     try {
       setLoading(true);
-      // console.log("hello", fullOtp);
       await new Promise((resolve) => setTimeout(resolve, 800));
       const response = await verify(email, fullOtp);
-      // console.log("handleVerify", response);
       if (response.success) {
         setErrorMessage(response.data);
         toast({

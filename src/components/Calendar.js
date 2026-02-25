@@ -51,7 +51,6 @@ const Calendar = ({ onDateChange }) => {
       const newDate = new Date(prevDate);
       newDate.setDate(newDate.getDate() - 1);
       const formattedDate = formatDate(newDate);
-      // console.log("Selected date:", formattedDate);
       onDateChange(formattedDate);
 
       return newDate;
@@ -68,7 +67,6 @@ const Calendar = ({ onDateChange }) => {
 
       if (newDate <= today) {
         const formattedDate = formatDate(newDate);
-        // console.log("Selected date:", formattedDate);
         onDateChange(formattedDate);
 
         return newDate;
@@ -87,7 +85,6 @@ const Calendar = ({ onDateChange }) => {
 
     if (selectedDay <= today) {
       const formattedDate = formatDate(selectedDay);
-      // console.log("Selected date:", formattedDate);
       setCurrentDate(selectedDay);
       onDateChange(formattedDate);
     }

@@ -89,7 +89,6 @@ function ViewSharingAccess({
   const fetchSharedCameras = async () => {
     try {
       const response = await getSharedCamera();
-      // // console.log("getSharedCameras", response);
       setSharedCameras(response.data || []);
       setTotalSharedCameras(response.total || 0);
     } catch (error) {
@@ -103,9 +102,7 @@ function ViewSharingAccess({
     try {
       // Use emailId if it exists; otherwise, fallback to email
       const emailToUse = selectedEmailId || email;
-      // // console.log("emailToUse", emailToUse);
       const response = await removeSharedCamera(emailToUse, selectedDeviceId);
-      // // console.log("removeSharedCamera", response);
 
       fetchSharedCameras();
       setSelectedDeviceId(null);

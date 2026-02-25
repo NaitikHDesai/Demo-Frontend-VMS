@@ -27,10 +27,8 @@ function FirmwareUpdateNotificationModal({ isOpen, onClose }) {
   };
 
   const handleAccept = async (value) => {
-    console.log("Firmware update accepted");
     try {
       const response = await updateFirmwareReaction(value); // Assuming this is an API call
-      // console.log("FirmwareUpfate,",response)
       if (response.success) {
         showToast(response.data, "success");
       } else {

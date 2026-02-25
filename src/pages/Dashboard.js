@@ -108,7 +108,7 @@ const Dashboard = () => {
     setIsLoading(true);
     try {
       const response = await dashboardData();
-      // console.log("dashboardData", response);
+
       setTotalCameras(response.data.totalCamera);
       setOnlineCamera(response.data.totalOnlineCameras);
       setOfflineCamera(response.data.totalOfflineCameras);
@@ -123,7 +123,7 @@ const Dashboard = () => {
         setFirmwareUpdateStatus(response.data.firmwareUpdateReaction);
         onOpen();
       }
-      // console.log("dashboardData", response);
+
     } catch (error) {
       console.log("error", error);
     } finally {
@@ -146,7 +146,6 @@ const Dashboard = () => {
     try {
       const response = await getScheduledAlert();
       setScheduledAlert(response.data.response);
-      // console.log("handleScheduledAlert", response);
     } catch (error) {
       console.log("error", error);
     }

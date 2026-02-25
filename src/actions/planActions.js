@@ -50,7 +50,6 @@ export async function getFinalPrice(
   aiFeatureName,
   selectedPlanOptions
 ) {
-  // console.log("selectedPlanOptions", plan, aiFeatureType, aiFeatureName, selectedPlanOptions)
   try {
     // const token = localStorage.getItem('token');
     const response = await instance.post("/getFinalPrice", {
@@ -59,7 +58,7 @@ export async function getFinalPrice(
       aiFeatureName: aiFeatureName,
       storagePlan: selectedPlanOptions,
     });
-    // console.log(response.data)
+
     return response.data;
   } catch (error) {
     throw error;
@@ -68,7 +67,7 @@ export async function getFinalPrice(
 
 export async function addOrUpdateCloudPlans(deviceIds, ai_name, customAi) {
   try {
-    console.log("deviceIds in planActions:", deviceIds, ai_name);
+
     const response = await instance.post("/addOrUpdateCloudPlans", {
       deviceIds: deviceIds,
       ai_name: ai_name,
