@@ -51,12 +51,9 @@ import theme from "../theme";
 import { FaRegBell, FaRegUser } from "react-icons/fa6";
 import { PiListBulletsBold } from "react-icons/pi";
 import { IoPower } from "react-icons/io5";
-import { addDevice } from "../actions/cameraActions";
 import MyProfile from "./Modals/MyProfile";
-import { SiOpenai } from "react-icons/si";
-import GuideModel from "./Modals/GuideModel";
 import AddNewDeviceModel from "./Modals/AddNewDeviceModel";
-import { color } from "framer-motion";
+
 import ChangePasswordModal from "./Modals/ChangePasswordModel";
 import { useAlert } from "../context/AlertContext";
 import HeaderNavigationModal from "./Modals/HeaderNotificationModel";

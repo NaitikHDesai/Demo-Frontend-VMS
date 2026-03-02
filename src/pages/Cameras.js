@@ -205,7 +205,6 @@ const Cameras = () => {
     }
     try {
       const response = await updateCamera(selectedCameraId, trimmedName);
-      // console.log("Rename success:", response);
 
       if (response.success) {
         toast({
@@ -336,10 +335,8 @@ const Cameras = () => {
 
   // Load more data for infinite scroll
   const loadMoreData = useCallback(() => {
-    // console.log('loadMoreData called:', { isLoadingMore, hasMoreData, isLoading, page });
     if (!isLoadingMore && hasMoreData && !isLoading) {
       setPage((prevPage) => {
-        // console.log('Setting page from', prevPage, 'to', prevPage + 1);
         return prevPage + 1;
       });
     }
@@ -353,10 +350,7 @@ const Cameras = () => {
     const { scrollTop, scrollHeight, clientHeight } = container;
     const threshold = 100;
 
-    // console.log('Scroll detected:', { scrollTop, scrollHeight, clientHeight });
-
     if (scrollHeight - scrollTop - clientHeight < threshold) {
-      // console.log('Loading more data...');
       loadMoreData();
     }
   }, [loadMoreData]);
@@ -374,7 +368,6 @@ const Cameras = () => {
     try {
       setIsLoading(true);
       const response = await getSharedCamera();
-      // console.log("getSharedCameras", response);
       setSharedCameras(response.data || []);
       setTotalSharedCameras(response.data.length || 0);
     } catch (error) {
@@ -389,7 +382,6 @@ const Cameras = () => {
       // setIsLoading(true);
       const response = await getSharedEmails(deviceId);
       setSharedEmails(response.data);
-      // console.log("getSharedEmails", response);
     } catch (error) {
       console.error("Error fetching cameras:", error);
     } finally {
@@ -488,7 +480,6 @@ const Cameras = () => {
     setCameras([]);
     setPage(1);
     setHasMoreData(true);
-    // console.log(status);
   };
 
   const handleCameraClick = (cameraId, status) => {
@@ -525,7 +516,6 @@ const Cameras = () => {
 
   //
   useEffect(() => {
-    // console.log("Fetching initial data...");
     setCameras([]);
     setPage(1);
     setHasMoreData(true);
@@ -534,7 +524,6 @@ const Cameras = () => {
 
   useEffect(() => {
     if (page > 1) {
-      // console.log("Loading more data for page:", page);
       fetchAllCameras(false); // Append data
     }
   }, [page]);
@@ -580,7 +569,6 @@ const Cameras = () => {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting && hasMoreData && !isLoadingMore) {
-          // console.log('⚡ Sentinel visible — requesting more data');
 
           // Show spinner immediately
           setIsLoadingMore(true);

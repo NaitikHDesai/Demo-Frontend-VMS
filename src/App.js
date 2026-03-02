@@ -18,38 +18,33 @@ import {
   useColorModeValue,
 } from "@chakra-ui/react";
 
+import ProtectedRoute from "./components/ProtectedRoute";
+import WebSocketComponent from "./components/WebSocketComponent";
+
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
-import Login from "./pages/Login";
+import MobileBottomNav from "./components/MobileBottomNav";
 import LoginHeader from "./components/LoginHeader";
-import Signup from "./pages/Signup";
-import Otp from "./pages/otp";
-import Verify from "./pages/Verify";
-import MobileBottomNav from "./components/MobileBottomNav"; // Import your mobile bottom navigation component
+import NoInternetPage from "./pages/NoInternetPage";
+
 import { Scrollbars } from "react-custom-scrollbars-2";
 import theme from "./theme";
 import { registerPushNotifications } from "./actions/notification";
-import { logout } from "./actions/userActions";
-
-import ForgotPassword from "./pages/ForgotPassword";
-import ResetPassword from "./pages/ResetPassword";
-
-import PrivacyPolicy from "./components/PrivacyPolicy";
-
-import { Network } from "@capacitor/network";
-import NoInternetPage from "./pages/NoInternetPage";
-import ProtectedRoute from "./components/ProtectedRoute";
 
 import { AlertProvider } from "./context/AlertContext";
 
-import NotFound from "./pages/NotFound";
 import { blockMobileBrowser } from "./utils/blockMobileBrowser";
 import useAndroidBackButton from "./hooks/useAndroidBackButton";
-
-const WebSocketComponent = lazy(() =>
-  import("./components/WebSocketComponent"),
-);
-
+import useDeviceAccessControl from "./hooks/useDeviceAccessControl";
+import useNetworkStatus from "./hooks/useNetworkStatus";
+const Login = lazy(() => import("./pages/Login"));
+const Signup = lazy(() => import("./pages/Signup"));
+const Otp = lazy(() => import("./pages/otp"));
+const Verify = lazy(() => import("./pages/Verify"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const PrivacyPolicy = lazy(() => import("./components/PrivacyPolicy"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Cameras = lazy(() => import("./pages/Cameras"));
 const CameraView = lazy(() => import("./pages/CameraView"));
@@ -104,29 +99,8 @@ function MainApp() {
     }
   }, [isTablet]);
 
-  // Access Allow and Deny based on role of user
-  const getDeviceType = async () => {
-    const { UAParser } = await import("ua-parser-js");
-    const parser = new UAParser();
-    const deviceType = parser.getDevice().type; // 'mobile', 'tablet', or undefined for desktop
-    return deviceType || "desktop";
-  };
-
-  useEffect(() => {
-    const checkDevice = async () => {
-      const role = localStorage.getItem("role");
-      if (!isLoginPage && !isMobile) {
-        const deviceType = await getDeviceType();
-
-        if (role === "app" && deviceType === "desktop") {
-          window.location.href = "/login";
-          logout();
-        }
-      }
-    };
-
-    checkDevice();
-  }, [isMobile, isTablet, isLoginPage]);
+  // get user login deviceType
+  useDeviceAccessControl({ isLoginPage, isMobile });
 
   const email = localStorage.getItem("email");
 
@@ -480,31 +454,10 @@ function MainApp() {
 }
 
 function App() {
-  const [isOffline, setIsOffline] = useState(false);
-
-  useEffect(() => {
-    let handler;
-
-    const init = async () => {
-      const status = await Network.getStatus();
-      setIsOffline(!status.connected);
-
-      handler = await Network.addListener("networkStatusChange", (status) => {
-        setIsOffline(!status.connected);
-      });
-    };
-
-    init();
-
-    return () => {
-      handler?.remove?.();
-    };
-  }, []);
-
+  const isOffline = useNetworkStatus();
   if (isOffline) {
     return <NoInternetPage />;
   }
-
   return (
     <Router>
       {/* <ProtectedRoute> */}
